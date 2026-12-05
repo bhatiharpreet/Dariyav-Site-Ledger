@@ -33,13 +33,13 @@ button{width:100%;font:inherit;font-weight:700;padding:15px;margin-top:14px;bord
 <div id="message" role="status" hidden></div>
 
 <section id="setup" hidden>
-  <p>One time only. On the computer open <b>New from Phone</b>, click <b>Copy phone code</b>, send it to this phone and paste it here.</p>
+  <p>One time only. Ask the office for <b>your own phone code</b> and paste it here.</p>
   <label for="code">Phone code</label><textarea id="code" rows="5"></textarea>
-  <label for="who">Your name</label><input id="who" maxlength="40">
   <button id="saveSetup">Start</button>
 </section>
 
 <section id="app" hidden>
+  <p id="me" style="margin:0 0 8px;font-weight:700"></p>
   <button id="send" class="green" hidden></button>
   <button id="asFile" class="plain" hidden>Send as file instead</button>
   <button id="sent" class="plain" hidden>Yes, they are saved. Clear them from this phone</button>
@@ -71,7 +71,7 @@ button{width:100%;font:inherit;font-weight:700;padding:15px;margin-top:14px;bord
     <label for="notes">Remarks (Bill No.)</label><input id="notes">
     <button type="submit">Save entry</button>
   </form>
-  <button id="reset" class="plain">Change phone code or name</button>
+  <button id="reset" class="plain">Change phone code</button>
 </section>
 </main>
 <script src="app.js"></script>

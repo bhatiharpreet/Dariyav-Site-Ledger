@@ -58,6 +58,33 @@ async function lock(entry, info) {
   return { id, text: JSON.stringify({ v: 1, id, f: info.f, k: toB64(wrapped), n: toB64(iv), d: toB64(data) }) };
 }
 
+// This phone's own number: a code stays with the first phone that uses it.
+function device() {
+  let id = localStorage.getItem("device");
+  if (!id) {
+    id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem("device", id);
+  }
+  return id;
+}
+
+async function ask(info, body) {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 90000);
+  try {
+    // a plain text body: Google's script cannot answer a "preflight" request
+    const response = await fetch(info.m, { method: "POST", signal: stop.signal,
+      body: JSON.stringify({ k: info.t, device: device(), ...body }) });
+    return await response.json();
+  } finally { clearTimeout(timer); }
+}
+
+const REFUSED = {
+  key: "Not sent: this phone code is not known. Ask the office for your code.",
+  used: "Not sent: this code is already used on another phone. Ask the office for your own.",
+  blocked: "Not sent: the office has blocked this phone.",
+};
+
 // The Google mailbox, when the phone code has one. An entry leaves the phone only after
 // the mailbox answers with its id.
 const online = () => Boolean(store.get()?.m);
@@ -75,17 +102,10 @@ async function uploadAll() {
     const list = await out("readonly", s => s.getAll()) || [];
     if (!list.length) return "ok";
     for (const item of list) {
-      const stop = new AbortController();
-      const timer = setTimeout(() => stop.abort(), 90000);
       let answer;
-      try {
-        // a plain text body: Google's script cannot answer a "preflight" request
-        const response = await fetch(info.m, { method: "POST", signal: stop.signal,
-          body: JSON.stringify({ k: info.t, op: "add", id: item.id, text: item.text }) });
-        answer = await response.json();
-      } catch { return "offline"; }
-      finally { clearTimeout(timer); }
-      if (!answer.ok || answer.id !== item.id) return answer.error === "key" ? "key" : "refused";
+      try { answer = await ask(info, { op: "add", id: item.id, text: item.text }); }
+      catch { return "offline"; }
+      if (!answer.ok || answer.id !== item.id) return REFUSED[answer.error] ? answer.error : "refused";
       await out("readwrite", s => { s.delete(item.id); });
       await refresh();
     }
@@ -99,7 +119,7 @@ async function uploadAndTell() {
   await refresh();
   say({ ok: "✅ Sent to the office.",
         offline: "Saved on this phone. It will be sent when you have internet and open this app.",
-        key: "Not sent: the phone code is old. Ask the office for a new code.",
+        ...REFUSED,
         refused: "Not sent. The entry is safe on this phone. Tell the office." }[result] || "");
 }
 
@@ -160,6 +180,7 @@ function show() {
   $("setup").hidden = !!info;
   $("app").hidden = !info;
   if (!info) return;
+  $("me").textContent = info.who ? `You are: ${info.who}` : "";
   options($("site"), info.s, "— No site —");
   options($("unit"), UNITS, "—");
   options($("paid_by"), PAID);
@@ -177,14 +198,18 @@ function tab(next) {
 $("tabBuy").onclick = () => tab("expense");
 $("tabOwn").onclick = () => tab("personal");
 
-$("saveSetup").onclick = () => {
-  try {
-    const info = readCode($("code").value);
-    store.set({ ...info, by: $("who").value.trim() });
-    say("");
-    show();
-    navigator.storage?.persist?.();
-  } catch { say("That code is not complete. Copy it again from the computer."); }
+$("saveSetup").onclick = async () => {
+  let info;
+  try { info = readCode($("code").value); }
+  catch { return say("That code is not complete. Copy it again from the computer."); }
+  if (!info.t || !info.who) return say("This is an old code. Ask the office for your own code.");
+  navigator.storage?.persist?.();
+  let answer = null;
+  try { answer = await ask(info, { op: "join" }); } catch { /* no internet: joins with the first entry */ }
+  if (answer && !answer.ok && REFUSED[answer.error]) return say(REFUSED[answer.error].replace("Not sent: ", ""));
+  store.set({ ...info, by: info.who });
+  say(answer?.ok ? `✅ Joined as ${info.who}.` : "");
+  show();
 };
 
 $("reset").onclick = () => {
