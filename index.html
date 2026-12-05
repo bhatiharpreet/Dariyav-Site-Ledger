@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dariyav">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Dariyav Entry</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px system-ui,sans-serif;background:#f4f1ea;color:#111827}
+header{background:#0b1f3a;color:#e9c46a;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;font-weight:700;font-size:20px}
+main{padding:14px;max-width:560px;margin:auto}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827}
+button{width:100%;font:inherit;font-weight:700;padding:15px;margin-top:14px;border:0;border-radius:12px;background:#0b1f3a;color:#fff}
+.green{background:#047857}.plain{background:#e2e8f0;color:#111827}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photo{margin:0;border:2px dashed #94a3b8;border-radius:10px;min-height:92px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;background:#fff;overflow:hidden}
+.photo input{display:none}.photo img{width:100%;height:92px;object-fit:cover}
+.tabs{display:flex;gap:8px}.tabs button{margin:0;background:#e2e8f0;color:#111827}.tabs button.on{background:#e9c46a}
+#message{position:sticky;top:0;padding:12px;border-radius:10px;background:#fef3c7;margin-bottom:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>DARIYAV · Nayi Entry</header>
+<main>
+<div id="message" role="status" hidden></div>
+
+<section id="setup" hidden>
+  <p>One time only. On the computer open <b>New from Phone</b>, click <b>Copy phone code</b>, send it to this phone and paste it here.</p>
+  <label for="code">Phone code</label><textarea id="code" rows="5"></textarea>
+  <label for="who">Your name</label><input id="who" maxlength="40">
+  <button id="saveSetup">Start</button>
+</section>
+
+<section id="app" hidden>
+  <button id="send" class="green" hidden></button>
+  <button id="sent" class="plain" hidden>Yes, they are saved. Clear them from this phone</button>
+  <div class="tabs" style="margin-top:12px">
+    <button type="button" id="tabBuy" class="on">Purchase</button>
+    <button type="button" id="tabOwn">Personal</button>
+  </div>
+  <form id="form" novalidate>
+    <label>Photos</label>
+    <div class="photos">
+      <label class="photo"><span>📷 Bill</span><input type="file" accept="image/*" data-slot="bill_photo"></label>
+      <label class="photo"><span>📷 Goods<br>(Maal)</span><input type="file" accept="image/*" data-slot="item_photo"></label>
+      <label class="photo"><span>📷 Extra</span><input type="file" accept="image/*" data-slot="extra_photo"></label>
+    </div>
+    <div class="buy"><label for="site">Site</label><select id="site"></select></div>
+    <label for="date">Date</label><input id="date" type="date">
+    <label for="item">Item (Saman)</label><input id="item">
+    <div class="buy">
+      <label for="size">Size / Grain size</label><input id="size">
+      <label for="quantity">Quantity</label><input id="quantity" inputmode="decimal">
+      <label for="unit">Unit</label><select id="unit"></select>
+    </div>
+    <label for="amount">Total amount ₹</label><input id="amount" inputmode="decimal">
+    <div class="buy">
+      <label for="vendor">Supplier</label><input id="vendor">
+      <label for="gadi_no">or Gadi number</label><input id="gadi_no">
+    </div>
+    <label for="paid_by">Paid by</label><select id="paid_by"></select>
+    <label for="notes">Remarks (Bill No.)</label><input id="notes">
+    <button type="submit">Save entry</button>
+  </form>
+  <button id="reset" class="plain">Change phone code or name</button>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
