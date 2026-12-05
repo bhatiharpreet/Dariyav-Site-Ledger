@@ -58,6 +58,51 @@ async function lock(entry, info) {
   return { id, text: JSON.stringify({ v: 1, id, f: info.f, k: toB64(wrapped), n: toB64(iv), d: toB64(data) }) };
 }
 
+// The Google mailbox, when the phone code has one. An entry leaves the phone only after
+// the mailbox answers with its id.
+const online = () => Boolean(store.get()?.m);
+let sending = null;
+
+function upload() {
+  if (!sending) sending = uploadAll().finally(() => { sending = null; });
+  return sending;
+}
+
+async function uploadAll() {
+  const info = store.get();
+  if (!info?.m) return "";
+  for (;;) {
+    const list = await out("readonly", s => s.getAll()) || [];
+    if (!list.length) return "ok";
+    for (const item of list) {
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 90000);
+      let answer;
+      try {
+        // a plain text body: Google's script cannot answer a "preflight" request
+        const response = await fetch(info.m, { method: "POST", signal: stop.signal,
+          body: JSON.stringify({ k: info.t, op: "add", id: item.id, text: item.text }) });
+        answer = await response.json();
+      } catch { return "offline"; }
+      finally { clearTimeout(timer); }
+      if (!answer.ok || answer.id !== item.id) return answer.error === "key" ? "key" : "refused";
+      await out("readwrite", s => { s.delete(item.id); });
+      await refresh();
+    }
+  }
+}
+
+async function uploadAndTell() {
+  if (!online()) return;
+  say("Sending…");
+  const result = await upload();
+  await refresh();
+  say({ ok: "✅ Sent to the office.",
+        offline: "Saved on this phone. It will be sent when you have internet and open this app.",
+        key: "Not sent: the phone code is old. Ask the office for a new code.",
+        refused: "Not sent. The entry is safe on this phone. Tell the office." }[result] || "");
+}
+
 async function shrink(file) {
   const url = URL.createObjectURL(file);
   try {
@@ -106,6 +151,7 @@ async function refresh() {
   waiting = await out("readonly", s => s.getAll()) || [];
   $("send").hidden = !waiting.length;
   $("send").textContent = `⬆ Send ${waiting.length} waiting entr${waiting.length === 1 ? "y" : "ies"}`;
+  $("asFile").hidden = !(waiting.length && online());
   if (!waiting.length) $("sent").hidden = true;
 }
 
@@ -118,7 +164,7 @@ function show() {
   options($("unit"), UNITS, "—");
   options($("paid_by"), PAID);
   clearForm();
-  refresh();
+  refresh().then(() => { if (waiting.length) uploadAndTell(); });
 }
 
 function tab(next) {
@@ -171,6 +217,8 @@ $("form").onsubmit = async event => {
   const amount = value("amount").replace(/[,₹\s]/g, "");
   if (!value("item")) return say("Write what you bought.");
   if (!/^\d+(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0) return say("Write the amount in numbers.");
+  // the computer refuses a purchase without one of these, so ask here
+  if (kind === "expense" && !value("vendor") && !value("gadi_no")) return say("Write the supplier's name or the gadi number.");
   const entry = { type: kind, by: info.by, date: value("date") || today(), item: value("item"), amount,
     paid_by: value("paid_by"), notes: value("notes"), photos };
   if (kind === "expense") for (const id of ["site", "size", "quantity", "unit", "vendor", "gadi_no"]) entry[id] = value(id);
@@ -181,7 +229,8 @@ $("form").onsubmit = async event => {
     await out("readwrite", s => s.put({ ...locked, day: today() }));
     clearForm();
     await refresh();
-    say("✅ Saved. Press Send when you have internet.");
+    if (online()) uploadAndTell();  // not awaited: the next entry can be typed meanwhile
+    else say("✅ Saved. Press Send when you have internet.");
   } catch { say("Could not save. Check the phone has free space."); }
   finally { if (button) button.disabled = false; }
 };
@@ -189,7 +238,7 @@ $("form").onsubmit = async event => {
 // .txt so that both iPhone and Android allow it in the share menu
 const filesToSend = () => waiting.map(w => new File([w.text], `dariyav_${w.day}_${w.id.slice(0, 8)}.txt`, { type: "text/plain" }));
 
-$("send").onclick = async () => {
+async function sendFiles() {
   const files = filesToSend();
   if (navigator.canShare?.({ files })) {
     try {
@@ -207,8 +256,14 @@ $("send").onclick = async () => {
     }
   }
   $("sent").hidden = false;
-  say("Did the files reach the From Phone folder? Only then press Yes.");
-};
+  say("Did the files reach the office? Only then press Yes.");
+}
+
+$("send").onclick = () => online() ? uploadAndTell() : sendFiles();
+$("asFile").onclick = sendFiles;
+const retry = () => { if (!document.hidden && waiting.length && online()) uploadAndTell(); };
+addEventListener("online", retry);
+document.addEventListener("visibilitychange", retry);
 
 $("sent").onclick = async () => {
   const ids = waiting.map(w => w.id);

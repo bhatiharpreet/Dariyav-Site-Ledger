@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com">
 <meta name="theme-color" content="#0b1f3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dariyav">
@@ -41,6 +41,7 @@ button{width:100%;font:inherit;font-weight:700;padding:15px;margin-top:14px;bord
 
 <section id="app" hidden>
   <button id="send" class="green" hidden></button>
+  <button id="asFile" class="plain" hidden>Send as file instead</button>
   <button id="sent" class="plain" hidden>Yes, they are saved. Clear them from this phone</button>
   <div class="tabs" style="margin-top:12px">
     <button type="button" id="tabBuy" class="on">Purchase</button>
