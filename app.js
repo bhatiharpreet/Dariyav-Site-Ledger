@@ -297,5 +297,18 @@ $("sent").onclick = async () => {
   say("Done.");
 };
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+// Check for a new release on launch and when returning to this app.
+if ("serviceWorker" in navigator) {
+  let hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && $("updateNotice")) $("updateNotice").hidden = false;
+    hadController = true;
+  });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    const check = () => reg.update().catch(() => {});
+    check();
+    addEventListener("online", check);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  }).catch(() => {});
+}
 show();
