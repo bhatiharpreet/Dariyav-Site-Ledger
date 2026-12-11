@@ -28,9 +28,10 @@ button{width:100%;font:inherit;font-weight:700;padding:15px;margin-top:14px;bord
 </style>
 </head>
 <body>
-<header>DARIYAV · Nayi Entry</header>
+<header>DARIYAV · Nayi Entry <small style="float:right;font-size:12px;font-weight:500;margin-top:5px">Build 4</small></header>
 <main>
 <div id="message" role="status" hidden></div>
+<div id="updateNotice" role="status" hidden style="padding:12px;background:#e0f2fe;border-radius:10px;margin-bottom:8px">An update is ready. Finish and save your current entry, then close and reopen the app.</div>
 
 <section id="setup" hidden>
   <p>One time only. Ask the office for <b>your own phone code</b> and paste it here.</p>
@@ -74,6 +75,6 @@ button{width:100%;font:inherit;font-weight:700;padding:15px;margin-top:14px;bord
   <button id="reset" class="plain">Change phone code</button>
 </section>
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
