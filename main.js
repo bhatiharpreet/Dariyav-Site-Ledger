@@ -243,7 +243,7 @@ function go(view, keep) {
   if (!keep) window.scrollTo(0, 0);
 }
 function mainBack() { go(mainView === "detail" || mainView === "supplier" ? "home" : mainView); }
-for (const a of document.querySelectorAll("#mNav [data-go]")) a.onclick = () => go(a.dataset.go);
+for (const a of document.querySelectorAll("#mNav [data-go]")) a.onclick = () => a.dataset.go === "guide" ? openGuide() : go(a.dataset.go);
 $("mPlus").onclick = () => { $("mAdd").hidden = false; };
 $("mAdd").onclick = e => { if (e.target === $("mAdd")) $("mAdd").hidden = true; };
 for (const b of document.querySelectorAll("#mAdd [data-kind]")) b.onclick = () => { $("mAdd").hidden = true; $("mainView").hidden = true; $("mNav").hidden = true; openForm(b.dataset.kind); };
@@ -376,13 +376,15 @@ function drawSupplier(s) {
     h("div", { class: "card", style: "padding:4px 18px" }, bills.length ? bills.map(kharchaRow) : h("p", { class: "empty" }, "No bills in the last 6 months.")));
 }
 
-$("mGuide").onclick = () => {
+$("mAddGuide").onclick = () => { $("mAdd").hidden = true; openGuide(); };
+$("mGuide").onclick = () => openGuide();
+function openGuide() {
   try { sessionStorage.setItem("siteledger", JSON.stringify({ rates: snap?.rates || {}, bought: snap?.bought || {} })); } catch { }
   go("guide");
   const frame = $("mGuideFrame");
   if (!frame.src) frame.src = "guide.html?in=app";
   else frame.contentWindow?.location.reload();
-};
+}
 $("mGuideBack").onclick = () => go("home");
 $("mLock").onclick = () => { keys = null; snap = null; entries = []; mainStart(); };
 $("mApproveBig").onclick = () => go("approve");

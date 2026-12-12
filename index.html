@@ -58,7 +58,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .okc{color:var(--ok);font-weight:600}.badc{color:#a12a2a;font-weight:600}
 body.withNav main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 #mNav{position:fixed;left:0;right:0;bottom:0;z-index:6;height:calc(72px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);background:#fff;border-top:1px solid #efebe2;display:flex;align-items:center;justify-content:space-around}
-#mNav button{border:0;background:none;font:inherit;font-size:11px;font-weight:500;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;cursor:pointer;position:relative}
+#mNav button{border:0;background:none;font:inherit;font-size:11px;font-weight:500;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px;padding:0 2px;cursor:pointer;position:relative}
 #mNav button.on{color:var(--ink);font-weight:700}#mNav button.on svg{stroke:#8a6d2f}
 #mNav #mPlus{width:56px;height:56px;min-width:0;border-radius:28px;background:var(--gold);justify-content:center;margin-top:-22px;box-shadow:0 6px 16px rgba(138,109,47,.35)}
 #navBadge{position:absolute;top:-4px;right:8px;min-width:18px;height:18px;border-radius:9px;background:#a12a2a;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
@@ -113,6 +113,7 @@ body.withNav main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <p style="color:var(--mut)">One time only. Ask the office for <b>your own phone code</b> and paste it here.</p>
   <label for="code">Phone code</label><textarea id="code" rows="5"></textarea>
   <button class="go navy" id="saveSetup">Start</button>
+  <a class="link" href="guide.html" style="margin-top:20px"><span>Calculator &amp; Site Guide<br><small style="font-weight:400;color:var(--mut)">Works without a code: materials, total bill, stages, Hindi videos</small></span><span aria-hidden="true">›</span></a>
 </section>
 
 <section id="home" hidden>
@@ -137,7 +138,7 @@ body.withNav main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
     <div id="sentList"></div>
   </div>
   <button id="reset" class="plain">Change phone code</button>
-  <p class="foot">This phone can only send. Only the owner sees the hisaab. · Build 8</p>
+  <p class="foot">This phone can only send. Only the owner sees the hisaab. · Build 9</p>
 </section>
 
 <section id="entry" hidden>
@@ -237,6 +238,7 @@ body.withNav main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <button data-go="kharcha"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Kharcha</button>
   <button id="mPlus" aria-label="Add entry"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1c1b19" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-go="approve"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span id="navBadge" hidden></span>Approve</button>
+  <button data-go="guide" id="mNavGuide"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/></svg>Calculator</button>
   <button data-go="suppliers"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>Suppliers</button>
 </nav>
 <div id="mAdd" hidden><div class="sheet" role="dialog" aria-label="Add">
@@ -248,8 +250,9 @@ body.withNav main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <button data-kind="payment"><span class="ic2" style="background:#e7f3ea">💳</span><span><b>Supplier payment</b><small>Paid a supplier</small></span></button>
   <button data-kind="thekedar"><span class="ic2" style="background:#e7f3ea">🧱</span><span><b>Thekedar payment</b><small>Paid a contractor</small></span></button>
   <button data-kind="funds"><span class="ic2" style="background:#e7f3ea">⬆️</span><span><b>Paisa aaya</b><small>Money received, e.g. from Dad</small></span></button>
+  <button id="mAddGuide"><span class="ic2" style="background:#f4ecda">🧮</span><span><b>Calculator &amp; Site Guide</b><small>Materials, cost, learning, Hindi videos</small></span></button>
 </div></div>
-<script src="app.js?v=8"></script>
-<script src="main.js?v=8"></script>
+<script src="app.js?v=9"></script>
+<script src="main.js?v=9"></script>
 </body>
 </html>
