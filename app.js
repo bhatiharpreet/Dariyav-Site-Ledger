@@ -155,14 +155,20 @@ function today() {
   return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
-// ---------- the three kinds of entry ----------
+// ---------- the kinds of entry ----------
 const KINDS = {
   maal: { title: "Maal aaya", item: "What came (name)", photos: ["Challan / bill", "Maal photo", "Kacchi parchi"],
-          hint: "No price needed. The owner adds it from the supplier's monthly bill.", money: false, buy: true },
+          hint: "No price needed. The owner adds it from the supplier's monthly bill.", money: false, buy: true, site: true },
   expense: { title: "Kharcha", item: "What did you buy", photos: ["Bill", "Maal photo", "Kacchi parchi"],
-             hint: "", money: true, buy: true },
+             hint: "", money: true, buy: true, site: true },
   personal: { title: "Personal kharcha", item: "What was it for", photos: ["Bill", "Photo", "Extra"],
               hint: "", money: true, buy: false },
+  payment: { title: "Supplier payment", who: "Paid to (supplier)", photos: ["Payment proof"],
+             hint: "Money you gave a supplier for maal.", money: true, site: true, ref: true },
+  thekedar: { title: "Thekedar payment", who: "Paid to (thekedar)", photos: ["Receipt / slip"],
+              hint: "Money you gave a contractor or mistri.", money: true, site: true, ref: true },
+  funds: { title: "Paisa aaya", who: "From (e.g. Dad)", photos: ["Screenshot / slip"],
+           hint: "Money you received.", money: true, ref: true, mainOnly: true },
 };
 const MATERIALS = [["Sariya", "Kg"], ["Cement", "Bags"], ["Bajri", "Ton"], ["Reti", "Ton"], ["Gitti", "Ton"],
                    ["Eent", "Number"], ["Other", ""]];
@@ -209,15 +215,23 @@ function openForm(next) {
   kind = next;
   const k = KINDS[kind];
   $("title").textContent = k.title;
-  $("itemLabel").textContent = k.item;
+  $("itemLabel").textContent = k.item || "";
+  $("itemBox").hidden = !k.item;
   $("hint").textContent = k.hint;
   $("hint").hidden = !k.hint;
   ["ph1", "ph2", "ph3"].forEach((id, i) => {
-    $(id).querySelector("span").textContent = k.photos[i];
-    $(id).dataset.name = k.photos[i];
+    $(id).querySelector("span").textContent = k.photos[i] || "";
+    $(id).dataset.name = k.photos[i] || "";
+    $(id).hidden = !k.photos[i];
   });
+  $("photoLabel").textContent = k.photos.length > 1 ? "Photos (up to 3)" : "Photo";
   for (const part of document.querySelectorAll(".buy")) part.hidden = !k.buy;
   for (const part of document.querySelectorAll(".money")) part.hidden = !k.money;
+  $("whoBox").hidden = !k.who;
+  $("whoLabel").textContent = k.who || "";
+  $("siteBox").hidden = !k.site;
+  $("refBox").hidden = !k.ref;
+  options($("paid_by"), kind === "funds" || k.who ? PAID.slice(1) : PAID);
   $("chips").parentElement.hidden = kind !== "maal";
   clearForm();
   $("home").hidden = true;
@@ -228,6 +242,7 @@ function openForm(next) {
 
 function home() {
   $("entry").hidden = true;
+  if (window.mainMode?.()) return mainBack();
   $("home").hidden = false;
   drawSent();
 }
@@ -266,9 +281,10 @@ async function refresh() {
 function show() {
   const info = store.get();
   $("setup").hidden = !!info;
-  $("home").hidden = !info;
+  $("home").hidden = !info || !!info.main;
   $("entry").hidden = true;
   if (!info) return;
+  for (const b of document.querySelectorAll("[data-mainonly]")) b.hidden = !info.main;
   $("me").textContent = info.who || "Dariyav";
   options($("site"), info.s, "— No site —");
   options($("homeSite"), info.s, "— Site —");
@@ -278,6 +294,7 @@ function show() {
   options($("paid_by"), PAID);
   fillChips();
   refresh().then(() => { if (waiting.length) uploadAndTell(); });
+  if (info.main) mainStart();
 }
 
 $("homeSite").onchange = () => localStorage.setItem("site", $("homeSite").value);
@@ -328,7 +345,8 @@ $("form").onsubmit = async event => {
   const k = KINDS[kind];
   const value = id => $(id).value.trim();
   const amount = value("amount").replace(/[,₹\s]/g, "");
-  if (!value("item")) return say(kind === "maal" ? "Choose or write what came." : "Write what it was.");
+  if (k.item && !value("item")) return say(kind === "maal" ? "Choose or write what came." : "Write what it was.");
+  if (k.who && !value("payee")) return say("Write who the money was " + (kind === "funds" ? "from." : "given to."));
   if (k.money && (!/^\d+(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0)) return say("Write the amount in numbers.");
   if (kind === "maal" && !/^\d+(\.\d+)?$/.test(value("quantity").replace(/,/g, ""))) return say("Write how much came, in numbers.");
   // the computer refuses a purchase without one of these, so ask here
@@ -338,13 +356,16 @@ $("form").onsubmit = async event => {
     notes: value("notes"), photos };
   if (k.money) { entry.amount = amount; entry.paid_by = value("paid_by"); }
   if (k.buy) for (const id of ["site", "size", "quantity", "unit", "vendor", "gadi_no"]) entry[id] = value(id);
+  if (k.who) { entry.vendor = value("payee"); entry.item = `${k.title}: ${entry.vendor}`; }
+  if (k.site) entry.site = value("site");
+  if (k.ref) entry.reference = value("reference");
   if (kind === "maal") entry.quantity = entry.quantity.replace(/,/g, "");
   const button = $("save");
   button.disabled = true;
   try {
     const locked = await lock(entry, info);
     await out("readwrite", s => s.put({ ...locked, day: today() }));
-    const qty = kind === "maal" ? ` · ${entry.quantity} ${entry.unit}`.trimEnd() : "";
+    const qty = kind === "maal" ? ` · ${entry.quantity} ${entry.unit}`.trimEnd() : k.who ? ` · ₹${entry.amount}` : "";
     history.add({ id: locked.id, kind, what: entry.item + qty, day: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" }) });
     home();
     await refresh();
@@ -405,4 +426,4 @@ if ("serviceWorker" in navigator) {
     document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
   }).catch(() => {});
 }
-show();
+addEventListener("DOMContentLoaded", show);  // after main.js has loaded

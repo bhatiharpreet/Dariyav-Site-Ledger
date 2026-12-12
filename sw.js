@@ -1,6 +1,6 @@
 // Cache only the public app shell. Pairing and queued entries remain in IndexedDB/localStorage.
-const CACHE = "dariyav-5";
-const FILES = ["./", "index.html", "app.js?v=5", "guide.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
+const CACHE = "dariyav-6";
+const FILES = ["./", "index.html", "app.js?v=6", "main.js?v=6", "guide.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 const assets = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
 self.addEventListener("install", e => e.waitUntil(
   caches.open(CACHE).then(cache => cache.addAll(FILES.map(file =>

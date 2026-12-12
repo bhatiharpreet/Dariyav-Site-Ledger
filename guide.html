@@ -43,7 +43,7 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding
 nav.tabs a svg{width:24px;height:24px}nav.tabs a[aria-current=page]{color:var(--or)}
 section.view{display:none;padding:22px 0 30px}section.view.on{display:block}
 </style>
-<header><div class="wrap"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 30V14L17 4l13 10v16z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 30v-9h10v9" fill="none" stroke="#fff" stroke-width="2.6"/></svg><div><b>Site Guide</b><br><span>Learn it · Calculate it · Control it</span></div><a href="index.html" style="margin-left:auto;color:#fff;text-decoration:none;font-weight:600;border:1.5px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 12px;font-size:15px">‹ Entries</a></div></header>
+<header><div class="wrap"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 30V14L17 4l13 10v16z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 30v-9h10v9" fill="none" stroke="#fff" stroke-width="2.6"/></svg><div><b>Site Guide</b><br><span>Learn it · Calculate it · Control it</span></div><a href="index.html" id="toEntries" style="margin-left:auto;color:#fff;text-decoration:none;font-weight:600;border:1.5px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 12px;font-size:15px">‹ Entries</a></div></header>
 
 <nav class="tabs" aria-label="Main">
 <a href="#learn" data-t="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Learn</a>
@@ -337,6 +337,8 @@ section.view{display:none;padding:22px 0 30px}section.view.on{display:block}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+try{if(!window.SITELEDGER){const _s=JSON.parse(sessionStorage.getItem("siteledger")||"null");if(_s)window.SITELEDGER=_s}}catch(e){}
+if(/[?&]in=app/.test(location.search)){addEventListener("DOMContentLoaded",()=>{const a=document.getElementById("toEntries");if(a)a.remove()})}
 {
 /* ---------- course content ---------- */
 const S=[
