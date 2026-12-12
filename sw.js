@@ -1,6 +1,6 @@
 // Cache only the public app shell. Pairing and queued entries remain in IndexedDB/localStorage.
-const CACHE = "dariyav-4";
-const FILES = ["./", "index.html", "app.js?v=4", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
+const CACHE = "dariyav-5";
+const FILES = ["./", "index.html", "app.js?v=5", "guide.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 const assets = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
 self.addEventListener("install", e => e.waitUntil(
   caches.open(CACHE).then(cache => cache.addAll(FILES.map(file =>
@@ -19,7 +19,8 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(request, {cache: "reload"}).then(response => {
       if (!response.ok) throw new Error("Page unavailable");
       return response;
-    }).catch(() => caches.open(CACHE).then(cache => cache.match("index.html"))));
+    }).catch(() => caches.open(CACHE).then(cache =>
+      cache.match(new URL(request.url).pathname.endsWith("guide.html") ? "guide.html" : "index.html"))));
   } else if (assets.has(request.url)) {
     e.respondWith(caches.open(CACHE).then(async cache =>
       (await cache.match(request)) || fetch(request, {cache: "reload"})));

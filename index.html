@@ -4,77 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com">
-<meta name="theme-color" content="#0b1f3a">
+<meta name="theme-color" content="#f8f6f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Dariyav">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Dariyav Entry</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:17px system-ui,sans-serif;background:#f4f1ea;color:#111827}
-header{background:#0b1f3a;color:#e9c46a;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;font-weight:700;font-size:20px}
-main{padding:14px;max-width:560px;margin:auto}
-label{display:block;margin:12px 0 4px;font-weight:600}
-input,select,textarea{width:100%;font:inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827}
-button{width:100%;font:inherit;font-weight:700;padding:15px;margin-top:14px;border:0;border-radius:12px;background:#0b1f3a;color:#fff}
-.green{background:#047857}.plain{background:#e2e8f0;color:#111827}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.photo{margin:0;border:2px dashed #94a3b8;border-radius:10px;min-height:92px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;background:#fff;overflow:hidden}
-.photo input{display:none}.photo img{width:100%;height:92px;object-fit:cover}
-.tabs{display:flex;gap:8px}.tabs button{margin:0;background:#e2e8f0;color:#111827}.tabs button.on{background:#e9c46a}
-#message{position:sticky;top:0;padding:12px;border-radius:10px;background:#fef3c7;margin-bottom:8px}
+:root{--bg:#f8f6f1;--card:#fff;--ink:#1c2333;--mut:#6b6558;--line:#e3ddcf;--gold:#b39a62;--gold2:#f4ecda;--navy:#1d2b4f;--ok:#1f6b3a;--warn:#7a5a12}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:560px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+h1{font-size:26px;letter-spacing:-.02em;margin:2px 0 0}
+.hello{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hello p{margin:0;color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid #efebe2;border-radius:18px;box-shadow:0 1px 2px rgba(28,35,51,.04),0 6px 18px rgba(28,35,51,.04);padding:18px}
+.big{display:flex;align-items:center;gap:16px;width:100%;border:0;border-radius:20px;padding:18px 20px;margin-top:12px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(28,35,51,.08)}
+.big .ic{width:52px;height:52px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.22)}
+.big b{display:block;font-size:20px}.big small{font-size:14px;opacity:.85}
+.navy{background:var(--navy);color:#fff}.gold{background:var(--gold);color:#1c1b19}.white{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.white .ic{background:var(--gold2)}
+.link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+h2{font-size:16px;margin:0 0 12px}
+.sent{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #f3f0e9}.sent:first-of-type{border-top:0}
+.sent>span:first-child{flex:1;min-width:0}.sent .chip{flex:none}.sent b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sent small{color:var(--mut);font-size:13px}
+.chip{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.c-ok{background:#e7f3ea;color:var(--ok)}.c-wait{background:#fbf1dc;color:var(--warn)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+label{display:block;margin:16px 0 8px;font-size:14px;font-weight:500;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{height:auto;padding:12px 14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.row{display:flex;gap:12px}.row>div{flex:1;min-width:0}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photo{margin:0;height:108px;border:2px dashed #d9cfb8;border-radius:14px;background:#fbfaf6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:12px;font-weight:600;color:var(--mut);overflow:hidden;position:relative;cursor:pointer}
+.photo input{display:none}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.has{border:2px solid var(--gold)}
+.photo.has::after{content:attr(data-name)" ✓";position:absolute;left:0;right:0;bottom:0;padding:4px;background:rgba(28,35,51,.65);color:#fff;font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.chips button.on{border-color:var(--gold);background:var(--gold2);font-weight:600}
+.hint{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.go{width:100%;height:56px;margin-top:24px;border:0;border-radius:16px;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.go.navy{background:var(--navy);color:#fff}
+.plain{width:100%;height:48px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.sendbar{width:100%;height:52px;margin-top:16px;border:0;border-radius:14px;background:var(--ok);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#message{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:5;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:#1c2333;color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(28,35,51,.18)}
+.foot{margin:18px 0 0;font-size:12px;color:var(--mut);text-align:center}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header>DARIYAV · Nayi Entry <small style="float:right;font-size:12px;font-weight:500;margin-top:5px">Build 4</small></header>
 <main>
 <div id="message" role="status" hidden></div>
-<div id="updateNotice" role="status" hidden style="padding:12px;background:#e0f2fe;border-radius:10px;margin-bottom:8px">An update is ready. Finish and save your current entry, then close and reopen the app.</div>
+<div id="updateNotice" role="status" hidden style="padding:12px;background:#fbf4e4;border:1px solid #e8d9b0;border-radius:12px;margin-bottom:10px">An update is ready. Finish and save your current entry, then close and reopen the app.</div>
 
 <section id="setup" hidden>
-  <p>One time only. Ask the office for <b>your own phone code</b> and paste it here.</p>
+  <h1>Dariyav</h1>
+  <p style="color:var(--mut)">One time only. Ask the office for <b>your own phone code</b> and paste it here.</p>
   <label for="code">Phone code</label><textarea id="code" rows="5"></textarea>
-  <button id="saveSetup">Start</button>
+  <button class="go navy" id="saveSetup">Start</button>
 </section>
 
-<section id="app" hidden>
-  <p id="me" style="margin:0 0 8px;font-weight:700"></p>
-  <button id="send" class="green" hidden></button>
-  <button id="asFile" class="plain" hidden>Send as file instead</button>
-  <button id="sent" class="plain" hidden>Yes, they are saved. Clear them from this phone</button>
-  <div class="tabs" style="margin-top:12px">
-    <button type="button" id="tabBuy" class="on">Purchase</button>
-    <button type="button" id="tabOwn">Personal</button>
+<section id="home" hidden>
+  <div class="hello">
+    <div><p>Namaste</p><h1 id="me"></h1></div>
+    <select id="homeSite" aria-label="Site" style="width:auto;max-width:48%;height:42px"></select>
   </div>
+  <button id="send" class="sendbar" hidden></button>
+  <button id="asFile" class="plain" hidden>Send as file instead</button>
+  <button id="sent" class="plain" hidden>Yes, they reached the office. Clear them from this phone</button>
+  <p style="margin:20px 0 0;color:#3d3a33">What do you want to send?</p>
+  <button class="big navy" data-kind="maal"><span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg></span><span><b>Maal aaya</b><small>Supplier delivered something</small></span></button>
+  <button class="big gold" data-kind="expense"><span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c1b19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span><b>Kharcha</b><small>I paid for something</small></span></button>
+  <button class="big white" data-kind="personal"><span class="ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>Personal kharcha</b><small>Petrol, Blinkit, own use</small></span></button>
+  <a class="link" href="guide.html"><span>Calculator &amp; Site Guide<br><small style="font-weight:400;color:var(--mut)">Materials, total bill, stages, Hindi videos</small></span><span aria-hidden="true">›</span></a>
+  <div class="card" style="margin-top:20px" id="sentCard">
+    <h2>Sent by you</h2>
+    <div id="sentList"></div>
+  </div>
+  <button id="reset" class="plain">Change phone code</button>
+  <p class="foot">This phone can only send. Only the owner sees the hisaab. · Build 5</p>
+</section>
+
+<section id="entry" hidden>
+  <div class="top"><button class="back" id="back" aria-label="Back">‹</button><h1 id="title" style="margin:0"></h1></div>
   <form id="form" novalidate>
-    <label>Photos</label>
+    <label>Photos (up to 3)</label>
     <div class="photos">
-      <label class="photo"><span>📷 Bill</span><input type="file" accept="image/*" data-slot="bill_photo"></label>
-      <label class="photo"><span>📷 Goods<br>(Maal)</span><input type="file" accept="image/*" data-slot="item_photo"></label>
-      <label class="photo"><span>📷 Extra</span><input type="file" accept="image/*" data-slot="extra_photo"></label>
+      <label class="photo" id="ph1"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b8577" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span></span><input type="file" accept="image/*" data-slot="bill_photo"></label>
+      <label class="photo" id="ph2"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b8577" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span></span><input type="file" accept="image/*" data-slot="item_photo"></label>
+      <label class="photo" id="ph3"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b8577" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span></span><input type="file" accept="image/*" data-slot="extra_photo"></label>
+    </div>
+
+    <div class="buy">
+      <label>What came?</label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <label for="item" id="itemLabel">Item</label><input id="item" autocomplete="off">
+    <div class="buy"><label for="size">Size / grade (optional)</label><input id="size" placeholder="e.g. 12 mm, OPC 53, medium"></div>
+    <div class="buy row">
+      <div><label for="quantity">How much</label><input id="quantity" inputmode="decimal"></div>
+      <div><label for="unit">Unit</label><select id="unit"></select></div>
+    </div>
+    <div class="money"><label for="amount">Total amount ₹</label><input id="amount" inputmode="decimal"></div>
+    <div class="buy">
+      <label for="vendor">From (supplier or shop)</label><input id="vendor" autocomplete="off">
+      <label for="gadi_no">or Gadi number</label><input id="gadi_no" autocomplete="off" placeholder="RJ14 GB 2231">
     </div>
     <div class="buy"><label for="site">Site</label><select id="site"></select></div>
-    <label for="date">Date</label><input id="date" type="date">
-    <label for="item">Item (Saman)</label><input id="item">
-    <div class="buy">
-      <label for="size">Size / Grain size</label><input id="size">
-      <label for="quantity">Quantity</label><input id="quantity" inputmode="decimal">
-      <label for="unit">Unit</label><select id="unit"></select>
+    <div class="money"><label for="paid_by">Paid by</label><select id="paid_by"></select></div>
+    <div class="row">
+      <div><label for="date">Date</label><input id="date" type="date"></div>
     </div>
-    <label for="amount">Total amount ₹</label><input id="amount" inputmode="decimal">
-    <div class="buy">
-      <label for="vendor">Supplier</label><input id="vendor">
-      <label for="gadi_no">or Gadi number</label><input id="gadi_no">
-    </div>
-    <label for="paid_by">Paid by</label><select id="paid_by"></select>
-    <label for="notes">Remarks (Bill No.)</label><input id="notes">
-    <button type="submit">Save entry</button>
+    <label for="notes">Remarks (bill no. etc.)</label><input id="notes">
+    <p class="hint" id="hint"></p>
+    <button type="submit" class="go navy" id="save">Send to owner</button>
   </form>
-  <button id="reset" class="plain">Change phone code</button>
 </section>
 </main>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

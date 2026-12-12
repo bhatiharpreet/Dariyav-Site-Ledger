@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Site Guide</title>
+<meta name="claude:search" content="A phone app for a house owner to learn how a house is built, stage by stage, with early mistakes and fixes. Includes calculators for cement, sand, aggregate, steel, bricks, plaster, tiles and paint, a whole-house cost estimate, a contractor payment planner and quantity cross-checks. Each stage links to Hindi explainer videos. Orange and white site-style look with a bottom tab bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm site engineer explaining to the owner, plain words, site terms kept.
+   IDEA: a site diary + measuring tape: stages like pages, numbers like a naap book.
+   PICTURE: a house section showing how weight travels slab → beam → column → footing → soil; live calculator results.
+   COLOUR and TYPE: safety-vest orange band, white ground, cement grey cards; Archivo.
+   LAYOUT: phone first, bottom tab bar, one column; two columns of inputs on wide screens. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131416);--ink:light-dark(#1c1e20,#ecebe8);--mut:light-dark(#5e6267,#a6a9ad);--card:light-dark(#f3f1ec,#1d1f22);--line:light-dark(#dcd8cf,#34373b);--or:#e8590c;--or2:light-dark(#fff0e6,#3a2316);--bl:light-dark(#1d5fc4,#86b6ff);--ok:light-dark(#2b8a3e,#69db7c);--bad:light-dark(#c92a2a,#ff8a8a);--warn:light-dark(#a35d00,#ffc069)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(24px,5vw,32px);font-weight:800}h3{font-size:19px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+input,select,button,textarea{font:inherit;font-size:16px;color:inherit}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button{min-height:44px;border-radius:10px;border:0;padding:8px 14px;font-weight:600;cursor:pointer;background:var(--or);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.scroll{overflow-x:auto}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="dariyav-theme">
+:root{color-scheme:light !important;--or:#8a6d2f;--or2:#f6efdd;--bg:#ffffff;--card:#f8f6f1;--line:#e6e0d3}
+header{background:#1d2b4f !important}
+.sl-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f6efdd;color:#4d3a0c;font-size:14px}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d2b4f"></head>
+<body>
+
+<style>
+header{background:var(--or);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+header .wrap{display:flex;align-items:center;gap:12px}
+header b{font-size:22px;font-weight:800;letter-spacing:-.01em}header span{opacity:.9;font-size:14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;min-height:60px}
+nav.tabs a svg{width:24px;height:24px}nav.tabs a[aria-current=page]{color:var(--or)}
+section.view{display:none;padding:22px 0 30px}section.view.on{display:block}
+</style>
+<header><div class="wrap"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 30V14L17 4l13 10v16z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 30v-9h10v9" fill="none" stroke="#fff" stroke-width="2.6"/></svg><div><b>Site Guide</b><br><span>Learn it · Calculate it · Control it</span></div><a href="index.html" style="margin-left:auto;color:#fff;text-decoration:none;font-weight:600;border:1.5px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 12px;font-size:15px">‹ Entries</a></div></header>
+
+<nav class="tabs" aria-label="Main">
+<a href="#learn" data-t="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Learn</a>
+<a href="#calculate" data-t="calculate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg>Calculate</a>
+<a href="#control" data-t="control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Control</a>
+</nav>
+
+<!-- ================= LEARN ================= -->
+<style>
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}}
+.hero p{color:var(--mut);margin:.2em 0 .8em}
+.house{background:var(--card);border-radius:16px;padding:10px}.house svg{width:100%;height:auto;display:block}
+.prog{height:10px;background:var(--card);border-radius:9px;overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
+.stg{border:1.5px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}
+.stg summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;min-height:60px}
+.stg summary::-webkit-details-marker{display:none}
+.stg .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--or2);color:var(--or);font-weight:800}
+.stg.done .n{background:var(--or);color:#fff}
+.stg summary b{display:block;line-height:1.25}.stg summary small{color:var(--mut);font-size:13.5px}
+.stg summary .tag{margin-left:auto;flex:none;font-size:13px;color:var(--mut)}
+.stg[open] summary{border-bottom:1.5px solid var(--line)}
+.body{padding:4px 16px 16px}.body h4{margin:18px 0 6px;font-size:15px;color:var(--or)}
+.body ol,.body ul{margin:0;padding-left:1.25em}.body li{margin:4px 0}
+.why{background:var(--or2);border-radius:10px;padding:10px 12px;margin:12px 0 0}
+.mk p{margin:8px 0;padding:10px 12px;background:var(--card);border-radius:10px}.mk b{color:var(--bad)}.mk em{font-style:normal;font-weight:700;color:var(--ok)}
+.ask li::marker{content:"❝ ";color:var(--or)}
+.marks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
+.marks label,.week label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.marks input,.week input,td input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--or)}
+.vids{display:grid;gap:8px}.vids a{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.vids a svg{flex:none}.vids a.more{background:transparent;border:1.5px dashed var(--line);color:var(--bl)}
+.start{margin-top:18px;padding:14px;border-radius:16px;background:var(--or2)}.start h3{margin-bottom:8px}.start .vids a{background:var(--bg)}
+.gl{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}@media(min-width:720px){.gl{grid-template-columns:1fr 1fr}}
+.gl div{padding:9px 0;border-bottom:1px solid var(--line)}.gl b{color:var(--or)}
+</style>
+<section class="view" id="learn"><div class="wrap">
+ <div class="hero">
+  <div>
+   <h2>Understand every stage of your house</h2>
+   <p>Work through these 15 stages in order. Each one covers what happens, what to check with your own eyes, the early mistakes and how to fix them, what you manage, the exact questions to ask on site, and Hindi videos to watch.</p>
+   <div class="prog"><i id="pg"></i></div><small id="pgt" style="color:var(--mut)"></small>
+  </div>
+  <figure class="house" style="margin:0">
+   <svg viewBox="0 0 360 260" role="img" aria-label="House section showing load going from slab to beam to column to footing to soil">
+    <defs><pattern id="soil" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#a4886a" stroke-width="1"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8590c"/></marker></defs>
+    <rect x="0" y="172" width="360" height="88" fill="url(#soil)" opacity=".7"/>
+    <line x1="0" y1="172" x2="360" y2="172" stroke="#7a6a58" stroke-width="2"/>
+    <rect x="36" y="210" width="62" height="14" fill="#8d9196"/><rect x="226" y="210" width="62" height="14" fill="#8d9196"/>
+    <rect x="34" y="224" width="66" height="5" fill="#c9c4b8"/><rect x="224" y="224" width="66" height="5" fill="#c9c4b8"/>
+    <g fill="#d9d5cc"><rect x="74" y="56" width="146" height="54"/><rect x="74" y="122" width="146" height="50"/></g>
+    <g fill="#f3efe7" stroke="#bdb6a8"><rect x="112" y="70" width="34" height="26"/><rect x="112" y="136" width="34" height="26"/><rect x="170" y="140" width="26" height="32"/></g>
+    <g fill="#6b6f74"><rect x="60" y="40" width="14" height="170"/><rect x="250" y="40" width="14" height="170"/></g>
+    <g fill="#55595e"><rect x="52" y="34" width="220" height="8"/><rect x="52" y="104" width="220" height="8"/><rect x="74" y="112" width="176" height="10"/><rect x="74" y="42" width="176" height="10"/><rect x="74" y="164" width="176" height="8"/></g>
+    <g stroke="#e8590c" stroke-width="3" marker-end="url(#ar)"><line x1="67" y1="14" x2="67" y2="30"/><line x1="257" y1="14" x2="257" y2="30"/><line x1="67" y1="128" x2="67" y2="196"/><line x1="257" y1="128" x2="257" y2="196"/><line x1="67" y1="232" x2="67" y2="250"/><line x1="257" y1="232" x2="257" y2="250"/></g>
+    <g font-family="Archivo,sans-serif" font-size="12.5" font-weight="600" fill="currentColor">
+     <text x="140" y="27">1 Slab</text><text x="276" y="120">2 Beam</text><text x="276" y="160">3 Column</text><text x="296" y="221">4 Footing</text><text x="140" y="248">5 Soil</text><text x="6" y="166" font-weight="400" fill="#7a6a58">ground</text><text x="276" y="186" font-weight="400" font-size="11" fill="#7a6a58">plinth</text>
+    </g>
+   </svg>
+   <figcaption style="font-size:14px;color:var(--mut);padding:6px 6px 2px">How a house stands up: weight goes from the slab to the beams, then down the columns to the footings and into the soil. If any one link in this chain is weak, the whole house is weak, so the steel and concrete in these parts matter most.</figcaption>
+  </figure>
+ </div>
+ <div class="start">
+  <h3>Start here: the whole house in Hindi</h3>
+  <p class="note" style="margin-top:0">Watch these two first to get the full picture. Then open each stage below. Every stage has its own Hindi videos at the bottom.</p>
+  <div class="vids">
+   <a href="https://www.youtube.com/watch?v=7RLEUfO0P18" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e62117"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg><span>Complete house construction, step by step (30 steps): ghar banane ka sahi tarika</span></a>
+   <a href="https://www.youtube.com/watch?v=shqsacoOsHM" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e62117"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg><span>Ghar banane ka sahi tarika: 20 important steps</span></a>
+  </div>
+ </div>
+ <div id="stages" style="margin-top:22px"></div>
+ <h3 style="margin-top:30px">Site words (glossary)</h3>
+ <div class="gl" id="gloss"></div>
+</div></section>
+
+<!-- ================= CALCULATE ================= -->
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chips button{flex:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid label,.f label{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+.dim{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:6px;align-items:end}
+.res{background:var(--card);border-radius:16px;padding:16px;margin-top:16px}
+.big{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05;color:var(--or);font-variant-numeric:tabular-nums}
+.res table,.tbl{width:100%;border-collapse:collapse;margin-top:8px}
+.res td,.res th,.tbl td,.tbl th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.res th,.tbl th{font-size:13px;color:var(--mut);font-weight:600}
+.note{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bar span:nth-child(2){height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mix{border-left:4px solid var(--or);padding:8px 12px;margin-top:12px;background:var(--bg);border-radius:0 10px 10px 0}
+.verdict{padding:10px 12px;border-radius:10px;font-weight:600;margin-top:10px}
+.v-ok{background:light-dark(#e6f4ea,#173222);color:var(--ok)}.v-bad{background:light-dark(#fdeaea,#3a1a1a);color:var(--bad)}.v-warn{background:light-dark(#fff4e0,#3a2b12);color:var(--warn)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}.toast.on{opacity:1}
+</style>
+<section class="view" id="calculate"><div class="wrap">
+ <h2>Calculate quantities and cost</h2>
+ <p class="note" style="margin-top:0">Enter sizes the way they are measured on site. The default prices are approximate Jaipur rates. Change them under <b>Rates</b> to match the bills you are actually paying. Every result can go into <b>My order list</b>.</p>
+ <div class="chips" role="tablist" id="chips">
+  <button data-p="house" aria-pressed="true">Whole house</button><button data-p="conc">Concrete</button><button data-p="wall">Walls</button><button data-p="plas">Plaster</button><button data-p="steel">Sariya</button><button data-p="tile">Tiles &amp; paint</button><button data-p="list">My order list</button><button data-p="rates">Rates</button>
+ </div>
+
+ <div class="pane on" id="p-house">
+  <div class="grid">
+   <label>Built-up area per floor (sq ft)<input id="hA" type="number" inputmode="decimal" value="1500"></label>
+   <label>Number of floors<input id="hF" type="number" inputmode="decimal" value="2"></label>
+   <label>Finishing quality<select id="hQ"><option value="basic">Basic</option><option value="standard" selected>Standard</option><option value="premium">Premium</option></select></label>
+  </div>
+  <div class="res" id="hR"></div>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Thumb rules used (per sq ft of built-up area), edit if your engineer says otherwise</summary>
+   <div class="grid" style="margin-top:8px">
+    <label>Cement (bags)<input data-a="cement" type="number" step="any" inputmode="decimal"></label>
+    <label>Bajri / sand (cft)<input data-a="sand" type="number" step="any" inputmode="decimal"></label>
+    <label>Gitti (cft)<input data-a="gitti" type="number" step="any" inputmode="decimal"></label>
+    <label>Sariya (kg)<input data-a="steel" type="number" step="any" inputmode="decimal"></label>
+    <label>Bricks (nos)<input data-a="brick" type="number" step="any" inputmode="decimal"></label>
+    <label>Paint (litre)<input data-a="paint" type="number" step="any" inputmode="decimal"></label>
+    <label>Tiles / stone (sq ft)<input data-a="tile" type="number" step="any" inputmode="decimal"></label>
+   </div>
+  </details>
+ </div>
+
+ <div class="pane" id="p-conc">
+  <div class="grid">
+   <label>What are you casting?<select id="cE"><option value="slab">Slab (lenter)</option><option value="beam">Beam</option><option value="column">Column</option><option value="footing">Footing</option><option value="lintel">Lintel / chajja</option><option value="pcc">PCC bed (no steel)</option></select></label>
+   <label>Mix<select id="cM"><option value="M25">M25 (1 : 1 : 2)</option><option value="M20" selected>M20 (1 : 1.5 : 3)</option><option value="M15">M15 (1 : 2 : 4)</option><option value="M10">M10 (1 : 3 : 6)</option><option value="P8">PCC (1 : 4 : 8)</option></select></label>
+   <label>How many of these?<input id="cN" type="number" inputmode="decimal" value="1"></label>
+   <div class="dim"><label><span id="cL1">Length</span><input id="cA" type="number" step="any" inputmode="decimal"></label><select id="cAu" aria-label="unit"><option>ft</option><option>in</option><option>m</option></select></div>
+   <div class="dim"><label><span id="cL2">Width</span><input id="cB" type="number" step="any" inputmode="decimal"></label><select id="cBu" aria-label="unit"><option>ft</option><option>in</option><option>m</option></select></div>
+   <div class="dim"><label><span id="cL3">Thickness</span><input id="cC" type="number" step="any" inputmode="decimal"></label><select id="cCu" aria-label="unit"><option>ft</option><option>in</option><option>m</option></select></div>
+   <label>Wastage %<input id="cW" type="number" inputmode="decimal" value="5"></label>
+  </div>
+  <div class="res" id="cR"></div>
+ </div>
+
+ <div class="pane" id="p-wall">
+  <div class="grid">
+   <label>Wall type<select id="wT"><option value="b230">Brick 9 inch (230 mm)</option><option value="b115">Brick 4.5 inch (115 mm)</option><option value="a200">AAC block 200 mm</option><option value="a150">AAC block 150 mm</option><option value="a100">AAC block 100 mm</option></select></label>
+   <label>Total wall length (ft)<input id="wL" type="number" step="any" inputmode="decimal" value="100"></label>
+   <label>Wall height (ft)<input id="wH" type="number" step="any" inputmode="decimal" value="10"></label>
+   <label>Doors + windows area to deduct (sq ft)<input id="wO" type="number" step="any" inputmode="decimal" value="120"></label>
+   <label>Mortar<select id="wM"><option value="6">1 : 6</option><option value="4">1 : 4</option><option value="5">1 : 5</option></select></label>
+   <label>Joint thickness (mm)<input id="wJ" type="number" step="any" inputmode="decimal" value="10"></label>
+   <label>Wastage %<input id="wW" type="number" inputmode="decimal" value="5"></label>
+  </div>
+  <p class="note">Brick size used: 230 × 110 × 75 mm (standard red or fly ash brick). AAC blocks: 600 × 200 mm face. If AAC is laid with thin-bed block adhesive instead of mortar, ignore the cement and sand lines and follow the coverage printed on the adhesive bag.</p>
+  <div class="res" id="wR"></div>
+ </div>
+
+ <div class="pane" id="p-plas">
+  <div class="grid">
+   <label>Area to plaster (sq ft)<input id="pA" type="number" step="any" inputmode="decimal" value="1000"></label>
+   <label>Type<select id="pT"><option value="12|6">Inside walls, 12 mm, 1:6</option><option value="6|4">Ceiling, 6 mm, 1:4</option><option value="20|4">Outside walls, 20 mm, 1:4</option><option value="15|4">Outside walls, 15 mm, 1:4</option></select></label>
+  </div>
+  <p class="note">Rough guide: inside wall area to plaster is about 3 to 3.5 × the floor area, counting both faces of every wall. Measure the real area for paying labour.</p>
+  <div class="res" id="pR"></div>
+ </div>
+
+ <div class="pane" id="p-steel">
+  <h3>Weight of bars</h3>
+  <div class="grid">
+   <label>Diameter<select id="sD"></select></label>
+   <label>Length of one bar (m)<input id="sL" type="number" step="any" inputmode="decimal" value="12"></label>
+   <label>Number of bars<input id="sN" type="number" inputmode="decimal" value="10"></label>
+  </div>
+  <div class="res" id="sR"></div>
+  <h3 style="margin-top:26px">Is the sariya underweight? Weigh one bar</h3>
+  <p class="note">Ask for one full 12 m bar to be weighed on a kanta when the steel is delivered. Thin (underweight) bars are a common way to lose money and strength.</p>
+  <div class="grid">
+   <label>Diameter<select id="kD"></select></label>
+   <label>Bar length (m)<input id="kL" type="number" step="any" inputmode="decimal" value="12"></label>
+   <label>Weighed (kg)<input id="kW" type="number" step="any" inputmode="decimal" placeholder="e.g. 10.4"></label>
+  </div>
+  <div id="kR"></div>
+ </div>
+
+ <div class="pane" id="p-tile">
+  <h3>Tiles and stone</h3>
+  <div class="grid">
+   <label>Floor area (sq ft)<input id="tA" type="number" step="any" inputmode="decimal" value="1200"></label>
+   <label>Tile size<select id="tS"><option value="600x600|4">600 × 600 mm (2 × 2 ft)</option><option value="600x1200|2">600 × 1200 mm (2 × 4 ft)</option><option value="800x800|3">800 × 800 mm</option><option value="800x1600|2">800 × 1600 mm</option><option value="300x450|6">300 × 450 mm (wall)</option><option value="300x300|9">300 × 300 mm</option></select></label>
+   <label>Tiles in one box (check box)<input id="tB" type="number" inputmode="decimal" value="4"></label>
+   <label>Wastage %<input id="tW" type="number" inputmode="decimal" value="10"></label>
+  </div>
+  <div class="res" id="tR"></div>
+  <h3 style="margin-top:26px">Putty, primer and paint</h3>
+  <div class="grid">
+   <label>Wall + ceiling area (sq ft)<input id="nA" type="number" step="any" inputmode="decimal" value="4000"></label>
+   <label>Paint coats<input id="nC" type="number" inputmode="decimal" value="2"></label>
+   <label>Paint coverage per coat (sq ft/litre)<input id="nV" type="number" inputmode="decimal" value="110"></label>
+  </div>
+  <div class="res" id="nR"></div>
+ </div>
+
+ <div class="pane" id="p-list">
+  <div id="lR"></div>
+ </div>
+
+ <div class="pane" id="p-rates">
+  <p class="note" style="margin-top:0">Approximate Jaipur prices for December 2026, collected from market listings. Prices change every week, so type in what your suppliers actually charge. Your numbers are saved on this phone.</p>
+  <div class="grid" id="rG"></div>
+  <div class="row"><button class="ghost" id="rReset">Reset to default rates</button></div>
+ </div>
+</div></section>
+
+<!-- ================= CONTROL ================= -->
+<style>
+.rules{counter-reset:r;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin:14px 0 6px;padding:0;list-style:none}
+@media(min-width:720px){.rules{grid-template-columns:1fr 1fr}}
+.rules li{counter-increment:r;background:var(--card);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+.rules li::before{content:counter(r);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.rules b{display:block}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:18px 0}
+.pay td input[type=number]{min-height:38px;padding:6px 8px}
+.pay td{vertical-align:middle}.pay td:first-child{min-width:9em}.pay{min-width:520px}
+.sum4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}@media(min-width:720px){.sum4{grid-template-columns:repeat(4,1fr)}}
+.sum4 div{background:var(--card);border-radius:12px;padding:10px 12px}.sum4 small{color:var(--mut);display:block;font-size:13px}.sum4 b{font-size:20px;font-variant-numeric:tabular-nums}
+.sum4 .hl{background:var(--or);color:#fff}.sum4 .hl small{color:#fff;opacity:.9}
+.week label{border-bottom:1px solid var(--line);padding:4px 0}
+</style>
+<section class="view" id="control"><div class="wrap">
+ <h2>Stay in control of your site</h2>
+ <p class="note" style="margin-top:0">This isn't about distrusting your uncle. Once you understand enough to ask good questions, see the evidence and pay against finished work, you're the owner who is in charge. These eight rules cover most of it.</p>
+ <ol class="rules">
+  <li><b>Drawings decide, not the mistri.</b>Keep the architect's plan and the structural drawing (steel, column and footing sizes) on site. Every piece of work is checked against them.</li>
+  <li><b>Money goes from you, against a bill.</b>Your uncle can choose and order. You pay the supplier directly by UPI or bank, against a bill or challan, never cash passed through someone.</li>
+  <li><b>No bill photo, no payment.</b>Every purchase goes into SiteLedger with a photo of the bill and of the material.</li>
+  <li><b>Check before it gets covered.</b>Steel before concrete, pipes before plaster, waterproofing before tiles. Once it's covered, you can never check it again.</li>
+  <li><b>Pay the thekedar for finished stages only.</b>Never pay far ahead, and keep about 5% back until the end. Use the planner below.</li>
+  <li><b>Count what matters.</b>Cement bags on casting day, bricks per trolley, the weight of one sariya bar, tons on every challan. Compare them with the calculators.</li>
+  <li><b>Get two quotes for every big purchase.</b>Cement, sariya, bajri, tiles, stone. Rates differ by 5–15%.</li>
+  <li><b>Hold a 15-minute weekly review.</b>Sit with your uncle and go through what was done, what was bought, what comes next and what money is needed. Take the stage questions from the Learn tab.</li>
+ </ol>
+
+ <div class="card">
+  <h3>Thekedar payment planner</h3>
+  <p class="note">Labour-only contract: agreed rate × area. Tick a stage only after you have seen it finished and checked it. Change the % to match your agreement. These defaults are typical for a G+1 house.</p>
+  <div class="grid">
+   <label>Area under contract (sq ft)<input id="yA" type="number" inputmode="decimal" value="3000"></label>
+   <label>Rate per sq ft (₹)<input id="yR" type="number" inputmode="decimal" value="250"></label>
+   <label>Keep back (rok ke rakha) %<input id="yK" type="number" inputmode="decimal" value="5"></label>
+  </div>
+  <div class="scroll"><table class="tbl pay" id="yT"></table></div>
+  <div class="sum4" id="yS"></div>
+  <div class="row"><button class="ghost" id="yReset">Reset stages</button></div>
+ </div>
+
+ <div class="card">
+  <h3>Reality check: does it add up?</h3>
+  <p class="note">When you're told how much was used or charged, put the numbers in here. A result outside ±15% doesn't prove anything is wrong, but it is your cue to ask why.</p>
+  <h4 style="margin:14px 0 6px">1. Cement bags used in a slab</h4>
+  <div class="grid">
+   <label>Slab area (sq ft)<input id="xA" type="number" step="any" inputmode="decimal" value="1500"></label>
+   <label>Thickness (inch)<input id="xT" type="number" step="any" inputmode="decimal" value="5"></label>
+   <label>Bags you were told were used<input id="xB" type="number" inputmode="decimal" placeholder="e.g. 160"></label>
+  </div>
+  <p class="note">This counts the slab only, at M20. Beams cast in the same pour need extra bags: work them out in Calculate → Concrete and add them.</p>
+  <div id="xR"></div>
+  <h4 style="margin:18px 0 6px">2. Bricks for a wall</h4>
+  <div class="grid">
+   <label>Net wall area, openings removed (sq ft)<input id="bA" type="number" step="any" inputmode="decimal" value="800"></label>
+   <label>Wall<select id="bT"><option value="2">9 inch</option><option value="1">4.5 inch</option></select></label>
+   <label>Bricks bought / used<input id="bN" type="number" inputmode="decimal" placeholder="e.g. 9000"></label>
+  </div>
+  <div id="bR"></div>
+  <h4 style="margin:18px 0 6px">3. Is this rate fair?</h4>
+  <div class="grid">
+   <label>Item<select id="qI"></select></label>
+   <label>Rate charged (₹)<input id="qC" type="number" step="any" inputmode="decimal" placeholder="from the bill"></label>
+  </div>
+  <div id="qR"></div>
+ </div>
+
+ <div class="card">
+  <h3>Questions for this week</h3>
+  <label class="f"><label>Stage your site is at now</label><select id="wkS"></select></label>
+  <div id="wkQ"></div>
+ </div>
+
+ <div class="card">
+  <h3>Weekly owner routine</h3>
+  <div class="week" id="wk"></div>
+  <div class="row"><button class="ghost" id="wkReset">Start a new week</button></div>
+ </div>
+</div></section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- course content ---------- */
+const S=[
+{t:"Papers, plan and money before digging",h:"Kaam shuru karne se pehle",why:"Most of the costliest mistakes are made before the first brick is laid: no proper drawings, no approval, no written deal, and no record of the money.",
+steps:["Confirm the plot papers and the exact plot boundary on the ground (get it measured by a surveyor if there is any doubt).","Get architectural drawings (floor plans, elevation, sections) and the approved map from JDA or the local body before work starts.","Get structural drawings from a structural engineer. They show footing sizes, column positions and sizes, and the steel in every beam and slab. Steel should never be decided by the mistri's experience.","For bigger houses or doubtful soil, get a soil test so that the footing depth and size are right.","Decide the contract type: labour-only (you buy material and the thekedar is paid per sq ft for labour) or with-material (one rate per sq ft that includes material).","Make a budget with 10–15% extra for surprises, plus a stage-wise cash plan (see Calculate → Whole house)."],
+check:["Drawings carry the architect's and the engineer's name and sign, and match the approved map.","Open space left on each side (setbacks) matches the approval.","There is a written agreement with the thekedar covering the rate, what is included, payment stages, time, who provides water and electricity, and debris removal."],
+mk:[["Starting with only a rough plan in mind.","Freeze the drawings first. Every change after the slab costs about double, because work has to be broken and redone."],["Column sizes and steel decided by the mistri.","Pay for a structural drawing. The fee is tiny next to the cost of the house. Keep a copy on site."],["A verbal deal with the thekedar.","Write a one-page agreement now, even if work has already started."],["No record of where money goes.","From day one, enter every bill (with photo) and every payment (with mode) in SiteLedger."]],
+mg:["The drawings set: keep two printed copies on site","Approvals and papers","The budget and a stage-wise cash plan","The thekedar agreement","A separate bank account or UPI just for this site"],
+ask:["Which drawing are we following for this work? Show me.","What exactly is included in the thekedar's rate, and what is extra?","Which engineer checks the steel before each casting?"]},
+
+{t:"Site setup and layout marking",h:"Safai, chuna se nishaan, layout",why:"If the layout is wrong by a few inches, every wall, room and setback after it is wrong for good.",
+steps:["Clear the plot of plants, roots and garbage.","Arrange water (boring, or a tank for tankers) and a temporary electricity connection.","Build a lockable store for cement: a roof, and bags kept on a raised wooden platform away from the walls. Set aside a separate place for bajri and gitti.","Fix one reference level point (benchmark), for example on a strong pillar or the road top. Every height is measured from it.","Mark the centre lines of walls and columns from the centre-line drawing using a wooden frame (burji/profile) with strings, placed outside the digging area. Mark the ground with chuna (lime)."],
+check:["In every rectangle, both diagonals measure the same. That means the corners are square.","Distances from the plot boundary match the setbacks in the drawing.","Column centres match the column layout drawing, measured with a tape by you or the engineer."],
+mk:[["Layout marked only on the soil, so the marks vanish when digging starts.","Use a wooden profile outside the pits with string lines, and re-check from it at every stage up to plinth."],["Diagonals not checked.","If the two diagonals differ by more than about 1 inch (25 mm), re-mark before digging."],["No fixed reference level.","Fix one now and write its value on a wall. Plinth height, floor levels and slopes all depend on it."]],
+mg:["Material storage and security","Water supply","A site register: material in, material used","Labour toilet and drinking water"],
+ask:["Show me the centre-line marking and the diagonal check.","Where is the reference level point, and what is the plinth height from it?"]},
+
+{t:"Excavation",h:"Neev ki khudai",why:"The footing has to sit on firm natural soil at the depth the engineer gave. A shallow or loose base causes cracks and settlement later.",
+steps:["Dig pits or trenches to the size and depth in the drawing, plus working space around them.","Level the bottom and compact it. Remove loose soil.","If water comes out, or the soil is filled earth or garbage, stop and call the engineer.","Keep the dug soil at least about 1 m away from the edge so the pits don't collapse."],
+check:["Depth measured from the reference level, not from the uneven ground surface.","The bottom is hard. Press a steel rod in: it should not sink easily.","Pit size matches the drawing for every footing type (F1, F2 …)."],
+mk:[["Pits dug shallower than the drawing to save time.","Measure every pit yourself with a tape before PCC. Once concrete goes in, you can never check again."],["Footing placed on filled or loose soil.","Dig down to natural hard soil, or ask the engineer for a fix such as a thicker PCC."],["Excavation paid by guesswork.","Pay on measured volume (length × width × depth) or a fixed amount agreed beforehand."]],
+mg:["Pit measurements (write them in your notebook)","Soil disposal or reuse for plinth filling","Safety of neighbours' walls and children"],
+ask:["What is the depth of each pit from the reference level?","Did the engineer see the pit bottoms before PCC?"]},
+
+{t:"Anti-termite, PCC and footings",h:"Neev: PCC aur footing",why:"Footings spread the weight of the whole house onto the soil. Mistakes here are buried for good.",
+steps:["Anti-termite chemical treatment of the pit bottom and sides.","PCC bed: plain concrete (1:4:8 or 1:3:6), about 3–4 inches (75–100 mm) thick, for a clean level base.","Place the footing steel mesh on 50 mm cover blocks. Tie the column starter bars at the exact column position and brace them so they can't move.","Pour the footing concrete (usually M20), compact it with a vibrator, then build the column neck up to plinth level.","Keep it wet (curing) for at least 7 days (10 with PPC cement) under wet gunny bags before backfilling."],
+check:["Bar size and spacing of the footing mesh match the drawing. Count the bars and measure the spacing.","Cover blocks under the mesh: the steel must not touch the soil or the PCC.","Column bars are vertical and exactly at the column centre (check with the string line from the profile).","Cement bags used per mixer batch (see the mixing guide in Calculate → Concrete)."],
+mk:[["Steel lying directly on the PCC with no cover blocks.","Insist on concrete cover blocks before pouring. Rusted steel inside a footing can't be repaired later."],["Column bars shifted during the pour.","Tie them to a frame, and check their position with strings just before pouring."],["No curing because it will be buried anyway.","Cure for at least 7–10 days before backfilling."]],
+mg:["Planning the concrete day: cement, bajri, gitti, water, mixer, vibrator, labour","Photos of the steel with a tape in the frame before every pour","Footing measurements"],
+ask:["Send me photos of the footing steel with a tape measure before you pour.","How many cement bags went into the footings?"]},
+
+{t:"Plinth: plinth beam, filling and DPC",h:"Plinth, bharai, DPC",why:"The plinth lifts the house above the ground and the road. The DPC stops dampness rising into the walls.",
+steps:["Raise the columns to plinth level, then cast the plinth (tie) beam all around as per the drawing.","Fill inside the plinth with soil or murram in layers of 6–8 inches (150–200 mm). Water each layer and ram it hard.","Do the anti-termite treatment of the plinth filling.","DPC: 40–50 mm of concrete (M20) with waterproofing compound, over the full width of the plinth beam or wall.","Lay a PCC base over the compacted filling for the ground floor."],
+check:["Plinth height from the reference level matches the drawing, and is well above the road.","Filling is compacted: your foot should not sink into it.","The DPC is continuous with no gaps."],
+mk:[["Filling dumped in one go without ramming.","The floor will sink and crack later. Insist on layers, water and ramming, and check by poking with a rod."],["Plinth kept too low.","Roads get raised over the years. Keep the plinth well above the road (ask the engineer how much)."],["DPC skipped.","Damp walls and peeling paint for life. DPC is cheap, so insist on it."]],
+mg:["Trolleys or dumpers of filling: count them and match the challans","Plinth beam casting day","Levels"],
+ask:["What is the plinth height from the road?","How many trolleys of filling came, and was it rammed in layers?"]},
+
+{t:"Columns",h:"Column / khambe",why:"Columns carry all the weight down to the footings. They must be straight, the right size, and have the right steel.",
+steps:["Tie the column steel: main bars plus stirrups (rings) at the spacing in the drawing, closer near beam and slab joints.","Fix 40 mm cover blocks on all sides, then the shuttering. Check it is vertical with a plumb bob in both directions.","Pour the concrete in layers and compact each with a needle vibrator. Don't drop concrete from a great height.","Remove the side shuttering after about 24 hours, then cure for 7–10+ days (wrap in wet gunny or keep spraying)."],
+check:["Stirrup hooks are bent at 135° (into the core), not 90°. Spacing matches the drawing and is closer at the top and bottom.","Bar joints (laps) are not all at the same height. Lap length is about 50 × bar diameter, or as per the drawing.","The column is vertical and the right size."],
+mk:[["Stirrups spaced wider to save steel.","Count the stirrups in each column before the shuttering goes on and compare with the drawing."],["Honeycombing (hollow, stony patches) when the shuttering is removed.","Caused by poor compaction. Small patches: clean and fill with rich mortar. Large ones: the engineer must decide (grouting or redoing)."],["Column out of plumb.","Check before pouring. Correcting it afterwards is costly."]],
+mg:["Vibrator on site (and a spare plan if it fails)","Clean, oiled shuttering plates","Curing labour"],
+ask:["What is the stirrup spacing near the top of the column?","Send me a photo of the plumb check before pouring."]},
+
+{t:"Beams and slab casting",h:"Lenter / chhat bharai",why:"This is the biggest single money day. One slab puts lakhs of rupees of material in place in a few hours.",
+steps:["Shuttering (plates or plywood) on props (balli or jack props), levelled, with the gaps sealed.","Beam steel, then slab steel: bottom bars, extra top bars over beams and supports, and chairs to hold the top steel up.","Cover blocks: 20–25 mm under the slab, 25 mm under beams.","Electrical conduits, fan boxes and plumbing sleeves placed BEFORE casting.","The engineer inspects the steel, then the slab is cast in one continuous go (in summer, start early in the morning).","Cure by ponding (small water bunds on the slab) for 10–14 days.","Remove the props only after the safe time (see the checks below)."],
+check:["Slab thickness matches the drawing (usually 4.5–6 inches). Check with a marked rod during the pour.","Bar spacing and diameter, top bars over the supports, and chairs in place.","Fan boxes and conduits where the electrician marked them, and sleeves for the toilets and kitchen.","Cement bags used compared with the calculator (Control → Reality check).","Props, as per IS 456 with OPC cement in normal weather: the slab bottom sheets can come out after about 3 days if the props stay. Props under slabs up to 4.5 m span stay 7 days, longer spans 14 days. Props under beams up to 6 m span stay 14 days, longer spans 21 days. Allow more time with PPC cement or in cold weather."],
+mk:[["Top steel pressed flat by people walking on it.","Use chairs and walking planks, and lift the bars back up just before the concrete reaches them."],["Extra water added to make the concrete flow.","It makes the concrete weak. Use the vibrator instead, not more water."],["Conduits or sleeves forgotten, so the slab gets broken later.","Do a walk-through with the electrician and the plumber the day before casting."],["Props removed early to reuse them on another job.","This causes sagging and cracks. Follow the props timetable."],["Curing for only 2–3 days.","At least 7 days, better 10–14 in Jaipur heat."]],
+mg:["Casting day: cement bags counted in front of you, mixer, vibrator, labour count, water, lights","Cube test samples for important slabs (strength check at 7 and 28 days)","The thekedar's payment milestone only after the casting is checked"],
+ask:["Has the engineer checked the steel? Send me the photo.","How many bags came, how many were used, and how many are left?","On what date do the props come out?"]},
+
+{t:"Walls, frames and lintels",h:"Chinai, chaukhat, lintel",why:"In an RCC frame house the walls mostly don't carry the load, but bad brickwork means cracks, wavy walls and extra plaster cost.",
+steps:["Soak red bricks in water well before use. Wet fly ash bricks; only dampen AAC blocks.","Lay in 1:6 mortar for 9-inch walls and 1:4 for 4.5-inch walls, with joints about 10 mm and fully filled.","Build no more than about 1 m (3 ft) of height per day. Cure the walls for 7 days.","Fix door and window frames (chaukhat) while the walls go up, with hold-fasts.","Cast lintels over openings, resting at least 6 inches (150 mm) on each side. Add chajja (sunshade) as per the drawing.","In 4.5-inch walls, add steel bars or mesh every few courses if the engineer says so."],
+check:["Walls are straight (string line) and vertical (plumb).","Joints are staggered, not lined up one above the other.","Openings are the right size and height as per the drawing.","Brick quality: they ring when struck together and don't break easily."],
+mk:[["Dry bricks used.","They suck the water out of the mortar and the joints turn weak. Soak red bricks well."],["Thick joints (20 mm or more) to go faster.","This wastes cement and makes weak walls. Ask for that course to be redone."],["Gap under the beam left loose.","Pack it with wedge bricks and mortar after a few days, or cracks will appear."],["Wrong window size or height.","Check the openings against the drawing every day. It's cheap to fix at this stage."]],
+mg:["Brick supply: count per trolley and match the challan","Mortar ratio","Frames ready on time"],
+ask:["Which mortar ratio are you using?","How many bricks came and how many have been used?"]},
+
+{t:"Electrical and plumbing rough work",h:"Wiring aur pipeline",why:"Pipes and conduits go inside walls and floors. After plaster and tiles, every mistake means breaking finished work.",
+steps:["Finalise the electrical layout: switch boards, plug points, AC points, lights, inverter, earthing.","Cut wall grooves with a cutting machine, not a hammer. Lay ISI PVC conduits and fill the grooves.","Plumbing: water supply lines (CPVC or PPR), drainage (PVC or UPVC) with proper slope, plus points for toilets, kitchen, geyser and washing machine.","Pressure-test the water lines before closing the walls. Check the drain slopes with water.","Earthing pits, a main board with MCBs, and separate circuits for heavy loads."],
+check:["Photos or video of every wall with its pipes and conduits, a tape measure in the frame, before plaster. You'll need them later so nobody drills into a pipe.","A pressure test is done and holds for 24 hours with no drop.","ISI-marked brands, as agreed."],
+mk:[["No photos of the pipe routes.","Take the photos now, before plaster."],["Pipes not tested, so they leak inside the wall after tiling.","Pressure-test first, and keep it under pressure for 24 hours."],["Too few plug points.","Plan each room's furniture now and add the points before plaster."],["Thin wires for AC and geyser.","Typical sizes are 1.5 sq mm for lights, 2.5 for sockets and 4 for AC and geyser. Confirm with your electrician."]],
+mg:["Point count (electricians and plumbers are often paid per point)","Brands and material list, compared with what was actually used"],
+ask:["How many points are we paying for? Show me the list.","Was the pressure test done, and for how long?"]},
+
+{t:"Plaster",h:"Plaster",why:"Plaster makes walls smooth and protects them. Bad plaster shows up as cracks, hollow-sounding patches and uneven walls.",
+steps:["Start only after the brickwork has cured and all conduits and pipes are in.","Fix chicken mesh strips over the joints where brick meets concrete (beams and columns) to stop cracks.","Fix level dots so the plaster comes out flat. Inside: about 12 mm in 1:6. Ceiling: about 6 mm in 1:4. Outside: about 15–20 mm in 1:4, in two coats if thick.","Cure the plaster for 7 days."],
+check:["Tap with a knuckle: a hollow sound means loose plaster.","Check flatness with a straight 2 m aluminium patti. Corners are straight.","The plaster area is measured properly for the labour payment."],
+mk:[["Plaster applied on a dry wall.","Wet the wall first, otherwise it cracks."],["No chicken mesh where brick meets RCC.","Hairline cracks appear along the beams. Insist on mesh."],["Very thick plaster to hide bad brickwork.","It costs extra cement. Fix bad walls instead."]],
+mg:["Plaster labour is usually paid per sq ft: measure the area","Cement and bajri used compared with Calculate → Plaster"],
+ask:["What is the measured plaster area?","Was chicken mesh used at all the beam and column joints?"]},
+
+{t:"Waterproofing",h:"Waterproofing",why:"Leaks are the number one complaint in new houses, and they have to be fixed before the tiles go down.",
+steps:["Toilets and balconies: apply waterproof coating on the floor and at least 1 ft up the walls, then do a ponding test (keep water standing for 48 hours and check the ceiling below).","Terrace: give it a slope towards the rainwater pipes, then a waterproof layer and heat-proofing (useful in Jaipur heat).","Seal around every pipe that passes through a slab."],
+check:["Ponding test done in front of you, or with a photo and a time stamp.","Pour water on the terrace and in bathrooms: it should run to the drain and not stand."],
+mk:[["Tiling before testing.","Always do the ponding test first."],["Flat terrace, so water stands.","Make a slope towards the rainwater pipes."]],
+mg:["A written warranty from the waterproofing contractor"],
+ask:["When was the 48-hour ponding test done? Show me."]},
+
+{t:"Flooring and tiles",h:"Farsh, tile, patthar",why:"Floors are seen every day. Hollow tiles, uneven joints or the wrong slope are hard to fix later.",
+steps:["Choose the material: Kota stone, marble, granite or vitrified tiles.","Lay on a level base, on a mortar bed or tile adhesive, with spacers for even joints. Bathroom floors slope towards the drain.","Fill the joints with grout or epoxy. Cover the finished floor until all other work is over.","Polish marble or Kota stone at the end."],
+check:["Tap for hollow sound.","Check level with a spirit level, and that tile edges are flush.","Bathroom floors slope to the drain."],
+mk:[["Ordering the exact quantity.","Add 7–10% extra and buy it all from one batch, because the shade varies between batches."],["Floor laid before the messy work is done, so it gets damaged.","Cover it with sheets, or lay the floor after ceiling and wall work."],["Hollow tiles.","Get them re-laid at once, while the thekedar is still on site."]],
+mg:["Buying stone or tiles in one lot","Wastage and leftover boxes","Laying rate per sq ft"],
+ask:["How many boxes were used and how many are left?","Were any tiles found hollow?"]},
+
+{t:"Doors, windows and grills",h:"Darwaze, khidki, grill",why:"These are things you'll use every day. They take weeks to make, so order early.",
+steps:["Frames go in early, during brickwork (stage 8).","Door shutters, windows (UPVC, aluminium or wood), grills and railings.","Hardware: hinges, locks, handles, tower bolts."],
+check:["Square and vertical. They open and close smoothly.","Windows are sealed against rain and dust.","Wood is termite-treated."],
+mk:[["Window sizes measured before plaster.","Take the final measurement for UPVC or aluminium windows after plaster."],["Cheap hardware.","The saving is small, but you use it daily. Buy good hinges and locks."]],
+mg:["Order lead times","Measurements and the final count of each size"],
+ask:["When were the windows ordered, and what is the delivery date?"]},
+
+{t:"Painting",h:"Putty, primer, paint",why:"Paint is the first thing people notice, and it's easy to be billed for a costly brand while a cheaper one is used.",
+steps:["Repair cracks, then two coats of putty and sanding.","One coat of primer, then two coats of paint.","Outside: exterior primer and weather-proof paint."],
+check:["Look along the wall with side light: it should be smooth with no patches.","The paint brand and product match what was agreed. Keep the empty buckets and check the labels."],
+mk:[["Painting damp walls.","Wait until the plaster has fully dried (it takes weeks), or the paint will peel."],["Paying for brand X and getting a cheaper one.","Check the bucket labels and count the empty buckets."]],
+mg:["Paint area measured and quantities compared with Calculate → Tiles & paint"],
+ask:["How many buckets of each product were used? Keep the empties."]},
+
+{t:"Finishing and handover",h:"Fitting, safai, handover",why:"The last 5% of the work takes 20% of the time. Don't release the final money until everything works.",
+steps:["Sanitary fittings, electrical fittings, kitchen platform, final cleaning.","Electricity and water meter connections, and completion papers.","Make a snag list: go room by room and write down everything that needs fixing."],
+check:["Every switch, plug, tap, flush, door and window works.","No leaks, hollow tiles or cracks.","All keys, bills, warranties, and photos of the pipe routes are with you."],
+mk:[["Paying in full before the snags are fixed.","Hold back the last 5–10% until every snag is closed."]],
+mg:["The snag list","The final account: total work, total paid, balance"],
+ask:["Which snags are still open, and by when will they be fixed?"]}
+];
+const G=[["Sariya","Steel bars (TMT). Fe 500 / Fe 500D is common."],["Bajri","Sand (in Rajasthan, bajri usually means sand)."],["Gitti / roadi","Crushed stone aggregate, 10 mm and 20 mm."],["Lenter / chhat","The RCC roof slab."],["Chhat bharai","Slab casting day."],["Neev","Foundation."],["PCC","Plain cement concrete, with no steel. Used as a base."],["RCC","Reinforced cement concrete, with steel inside."],["Plinth","Base level of the house, raised above the ground."],["DPC","Damp proof course: a waterproof layer at plinth level."],["Shuttering / centring","Temporary moulds and supports for concrete."],["Balli / props","Supports under the shuttering."],["Cover block","Small concrete spacer that keeps steel away from the mould so concrete covers it."],["Stirrup / chhalla","Rings tied around the main bars of a column or beam."],["Chair","Bent bar that holds the top steel of a slab up."],["Farma","Measuring box. A 35-litre box (1 × 1 × 1.25 ft) is about one cement bag in volume."],["Tasla","Iron pan used to carry material."],["Tarai (curing)","Keeping concrete, walls or plaster wet so they gain strength."],["Chaukhat","Door or window frame."],["Chajja","Sunshade above a window."],["Lintel","Small beam over a door or window opening."],["Thekedar","Contractor."],["Mistri","Skilled mason."],["Beldaar","Helper or labourer."],["Challan","Delivery slip that comes with material."],["Naap","Measurement (naap book: the measurement record)."],["Honeycombing","Hollow, stony patches in concrete caused by poor compaction."],["Slump","How runny the concrete is. Too runny means too much water."]];
+
+const Y="https://www.youtube.com/watch?v=",YS="https://www.youtube.com/results?search_query=";
+const V=[
+[["Ghar banane se pehle thekedar ke saath kya agreement karein","1Zvxu39amwA"],["Makan banane ka agreement: 25 baatein zaroor likhein","NaKU3BUXBfs"],["Building permission (naksha pass) kaise karwayein","DeXketUIgFs"],"naksha pass thekedar agreement ghar banane se pehle"],
+[["Apne ghar ka centre khud nikalna seekhein (centre line)","3iN8KOOPalM"],["Layout burji kaise karein, column centre line","MqJRF0n8duA"],"ghar ka layout centre line burji marking"],
+[["Ghar ki neev ke liye khudai ka sahi tarika","IxYuplUQ_3o"],["Neev ki gehrai kitni honi chahiye (1 se 3 manzil)","Oj7Znw9aV0E"],"neev ki khudai gehrai footing"],
+[["Cover block kyon dete hain (footing, column, beam, slab)","e9RGQfNePo4"],["Ghar ki neev kaise banayein: foundation stage","7gb8_9rbsDM"],"footing sariya cover block PCC hindi"],
+[["Plinth beam aur DPC mein kya antar hai, dono zaroori?","kQowkCSW0ro"],["Plinth beam ke neeche brickwork aur plinth filling tips","mmO1VKp0IOc"],["Seelan jad se khatam: plinth beam aur DPC waterproofing","ImFZ7_N_Ueo"],"plinth beam DPC plinth filling hindi"],
+[["Column ya beam mein ring kaise baandhein (135° hook)","L12oq9ni-1o"],["Column dhalte waqt kitne mm ka cover block","HowjEK1soEo"],"column dhalai ring spacing galtiyan"],
+[["Ghar ki slab daalne se pehle ye 5 kaam zaroor check karein","gk8WmV2KVIg"],["Chhat dhalai se pehle ye 8 kaam zaroor karein","zke8v2mSEqw"],["Slab casting step by step: chhat daalne ka sahi tarika","dtTHOvmGjlQ"],"chhat dhalai lenter se pehle check list"],
+[["Eent chinai mein hone wali galti ka kaaran","ERzZ4LKltVI"],["Is tarike se eent chinai karne par crack nahi aayega","LP3EkD1fw3c"],["Ghar mein door frame (chaukhat) kaise fix karein","KtxAaTgtXRc"],"eent chinai ka sahi tarika galtiyan"],
+[["Ghar ka electrical kaam karte samay ye galtiyan na karein","f5-F5S7eaOE"],["Plumbing kaam karane se pehle ye 21 baatein yaad rakhein","nR5vUfo5MKk"],["Deewar mein chase cutting, bijli aur pani ke pipe (Hindi)","FLIaaqWiRXE"],"concealed wiring plumbing ghar galtiyan"],
+[["Murga jaali lagane ka sahi tarika, plaster se pehle","2tDeCSAwFE4"],["Plaster mein daraar nahi: kaise","vhEcrAJmSNs"],"plaster karne ka sahi tarika deewar"],
+[["Bathroom waterproofing ka pura kharcha: chemical, mazdoori","QHM_6W7MWus"],"bathroom waterproofing tile se pehle pani bhar ke test"],
+[["Floor tiles lagane ka sahi tarika","bGySjTfztNI"],["Adhesive (chemical) se badi tiles kaise lagate hain","DOCenQ1yMp4"],"floor tile lagane ka sahi tarika khokli tile"],
+[["Door chaukhat mein crack kyon aate hain, fixing se pehle saavdhani","OELbqYzDgTk"],["Chaukhat lagane ka tarika (holdfast)","yTg8VC7T9b0"],"chaukhat khidki lagane ka sahi tarika"],
+[["House painting ka pura process Hindi mein: putty, primer, paint","M3D49OubBOI"],["Sabse pehle deewar par kya lagayein: putty ya primer","8ZtCIAuGAS4"],"ghar ki painting putty primer paint ka sahi tarika"],
+["naye ghar ki finishing snag list handover check"]
+];
+
+/* ---------- state ---------- */
+const DR={cement:390,steel:62,sand:1800,gitti:900,brick:7,aac:50,tile:55,adhesive:450,putty:20,primer:180,paint:260,labour:250,fin_basic:600,fin_standard:900,fin_premium:1400};
+const SL=(window.SITELEDGER||{});try{Object.assign(DR,SL.rates||{})}catch(e){}
+const RL={cement:["Cement","₹ / bag"],steel:["Sariya (TMT)","₹ / kg"],sand:["Bajri (sand)","₹ / ton"],gitti:["Gitti (aggregate)","₹ / ton"],brick:["Brick","₹ / piece"],aac:["AAC block","₹ / piece"],tile:["Tiles / stone","₹ / sq ft"],adhesive:["Tile adhesive","₹ / 20 kg bag"],putty:["Wall putty","₹ / kg"],primer:["Primer","₹ / litre"],paint:["Paint","₹ / litre"],labour:["Thekedar labour (structure)","₹ / sq ft"],fin_basic:["Finishing allowance: basic","₹ / sq ft"],fin_standard:["Finishing allowance: standard","₹ / sq ft"],fin_premium:["Finishing allowance: premium","₹ / sq ft"]};
+const DA={cement:.4,sand:1.8,gitti:1.35,steel:4,brick:8,paint:.18,tile:1.3};
+const DM=[["Excavation & footings",10],["Plinth beam, filling & DPC",10],["Ground floor columns",8],["Ground floor slab (lenter)",15],["Ground floor brickwork",10],["First floor columns & slab",17],["First floor brickwork",10],["Plaster inside & outside",15],["Final finishing & cleanup",5]];
+const WK=["Visited the site at least twice this week, once unannounced","Every purchase this week has a bill or challan photo in SiteLedger","Paid suppliers directly by UPI or bank, no cash passed through anyone","Counted the cement bags in store and matched the register","Got rates from 2 suppliers for the next big order","Saw photos of the steel before any casting","Asked the questions for the current stage","Updated the thekedar planner and paid only for checked work","Checked that curing is happening (slab, walls and plaster kept wet)"];
+let st={u:{},d:{},r:{},a:{},list:[],pay:null,wk:{},stage:0};
+try{const s=JSON.parse(localStorage.getItem("siteguide1")||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("siteguide1",JSON.stringify(st))}catch(e){}};
+const R=k=>(st.r[k]!=null&&st.r[k]!=="")?+st.r[k]:DR[k];
+const A=k=>(st.a[k]!=null&&st.a[k]!=="")?+st.a[k]:DA[k];
+const $=id=>document.getElementById(id);
+const v=id=>{const x=parseFloat($(id).value);return Number.isFinite(x)?x:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=(n,d=0)=>Number.isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:d}):"–";
+const inr=n=>"₹ "+f(Math.round(n));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)};
+const CFT=35.3147,BAG=0.0347,SAND_T=1.6,GIT_T=1.5;
+const toM=(x,u)=>u==="ft"?x*0.3048:u==="in"?x*0.0254:x;
+
+/* ---------- routing ---------- */
+const views=["learn","calculate","control"];
+function route(){const h=location.hash.slice(1);const t=views.includes(h)?h:"learn";
+ views.forEach(x=>$(x).classList.toggle("on",x===t));
+ document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.t===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+/* ---------- learn ---------- */
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+const PLAY=`<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e62117"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg>`;
+const SRCH=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>`;
+function renderStages(){
+ $("stages").innerHTML=S.map((s,i)=>`<details class="stg${st.d[i]?" done":""}" id="st${i}"><summary><span class="n">${i+1}</span><span><b>${s.t}</b><small>${s.h}</small></span><span class="tag">${st.d[i]?"Done":st.u[i]?"Learnt":""}</span></summary><div class="body">
+ <p class="why">${s.why}</p>
+ <h4>What happens, in order</h4><ol>${li(s.steps)}</ol>
+ <h4>Check with your own eyes</h4><ul>${li(s.check)}</ul>
+ <h4>Early mistakes and how to fix them</h4><div class="mk">${s.mk.map(m=>`<p><b>Mistake:</b> ${m[0]}<br><em>Fix:</em> ${m[1]}</p>`).join("")}</div>
+ <h4>What you manage at this stage</h4><ul>${li(s.mg)}</ul>
+ <h4>Ask on site</h4><ul class="ask">${li(s.ask)}</ul>
+ <h4>Watch in Hindi</h4><div class="vids">${V[i].filter(x=>Array.isArray(x)).map(x=>`<a href="${Y+x[1]}" target="_blank" rel="noopener">${PLAY}<span>${x[0]}</span></a>`).join("")}<a class="more" href="${YS+encodeURIComponent(V[i][V[i].length-1]+" hindi")}" target="_blank" rel="noopener">${SRCH}<span>More Hindi videos on this stage</span></a></div>
+ <div class="marks"><label><input type="checkbox" data-u="${i}" ${st.u[i]?"checked":""}> I understand this stage</label><label><input type="checkbox" data-d="${i}" ${st.d[i]?"checked":""}> Done on my site</label></div>
+ </div></details>`).join("");
+ prog()}
+function prog(){const u=S.filter((_,i)=>st.u[i]).length,d=S.filter((_,i)=>st.d[i]).length;$("pg").style.width=(u/S.length*100)+"%";$("pgt").textContent=`${u} of ${S.length} stages learnt · ${d} done on site`}
+$("stages").addEventListener("change",e=>{const t=e.target;if(t.dataset.u!=null){st.u[t.dataset.u]=t.checked}else if(t.dataset.d!=null){st.d[t.dataset.d]=t.checked;t.closest(".stg").classList.toggle("done",t.checked)}
+ const i=t.dataset.u??t.dataset.d;const tag=$("st"+i).querySelector(".tag");tag.textContent=st.d[i]?"Done":st.u[i]?"Learnt":"";save();prog()});
+$("gloss").innerHTML=G.map(g=>`<div><b>${g[0]}</b>: ${g[1]}</div>`).join("");
+
+/* ---------- calc nav ---------- */
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.p));
+ if(b.dataset.p==="list")renderList()});
+const last={};
+function addBtn(key){return `<div class="row"><button data-add="${key}">Add to my order list</button></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const L=last[b.dataset.add];if(!L)return;st.list.push(L);save();toast("Added to order list")});
+const ITEM={"Cement":["bags","cement"],"Bajri (sand)":["ton","sand"],"Gitti":["ton","gitti"],"Sariya":["kg","steel"],"Bricks":["nos","brick"],"AAC blocks":["nos","aac"],"Tiles / stone":["sq ft","tile"],"Tile adhesive":["bags","adhesive"],"Putty":["kg","putty"],"Primer":["litre","primer"],"Paint":["litre","paint"]};
+
+/* ---------- concrete core ---------- */
+const MIX={M25:[1,1,2],M20:[1,1.5,3],M15:[1,2,4],M10:[1,3,6],P8:[1,4,8]};
+function conc(wet,mix,w){const [a,b,c]=MIX[mix];const s=a+b+c;const dry=wet*1.54*(1+w/100);const cem=dry*a/s,sd=dry*b/s,gt=dry*c/s;
+ return {bags:cem/BAG,sCft:sd*CFT,sT:sd*SAND_T,gCft:gt*CFT,gT:gt*GIT_T,water:cem/BAG*25,r:[a,b,c]}}
+
+/* ---------- whole house ---------- */
+function house(){const A0=v("hA")*v("hF"),q=$("hQ").value;
+ const bags=A0*A("cement"),sC=A0*A("sand"),sT=sC/CFT*SAND_T,gC=A0*A("gitti"),gT=gC/CFT*GIT_T,stl=A0*A("steel"),br=A0*A("brick"),pt=A0*A("paint"),tl=A0*A("tile");
+ const m=[["Cement",bags,"bags",bags*R("cement")],["Bajri (sand)",sT,"ton",sT*R("sand")],["Gitti",gT,"ton",gT*R("gitti")],["Sariya",stl,"kg",stl*R("steel")],["Bricks",br,"nos",br*R("brick")]];
+ const mat=m.reduce((s,x)=>s+x[3],0),lab=A0*R("labour"),fin=A0*R("fin_"+q),tot=mat+lab+fin;
+ const parts=[["Steel",m[3][3]],["Cement",m[0][3]],["Bajri + gitti",m[1][3]+m[2][3]],["Bricks",m[4][3]],["Thekedar labour",lab],["Finishing",fin]];
+ const stages=[["Foundation & plinth",15],["RCC frame & slabs",30],["Brickwork",10],["Plaster",8],["Electrical & plumbing",10],["Flooring",10],["Doors & windows",7],["Painting",5],["Fittings & kitchen",5]];
+ last.house={label:`Whole house ${f(A0)} sq ft`,items:m.map(x=>[x[0],x[1]])};
+ $("hR").innerHTML=`<small>Estimated total for ${f(A0)} sq ft</small><div class="big">${inr(tot)}</div><div class="note">about ${inr(tot/(A0||1))} per sq ft · structure materials ${inr(mat)} · labour ${inr(lab)} · finishing ${inr(fin)}</div>
+ <table><tr><th>Material to buy</th><th class="num">Quantity</th><th class="num">Cost</th></tr>${m.map(x=>`<tr><td>${x[0]}</td><td class="num">${f(x[1])} ${x[2]}</td><td class="num">${inr(x[3])}</td></tr>`).join("")}
+ <tr><td>Paint (inside finishing)</td><td class="num">${f(pt)} litre</td><td class="num">–</td></tr><tr><td>Tiles / stone (inside finishing)</td><td class="num">${f(tl)} sq ft</td><td class="num">–</td></tr></table>
+ <p class="note">Bajri: ${f(sC)} cft · Gitti: ${f(gC)} cft. The finishing allowance covers flooring, electrical, plumbing, doors, windows, paint and fittings. Change it under Rates.</p>
+ <h3 style="margin-top:16px">Where the money goes</h3>${parts.map(p=>`<div class="bar"><span>${p[0]}</span><span><i style="width:${(p[1]/(tot||1)*100).toFixed(1)}%"></i></span><span class="num">${f(p[1]/(tot||1)*100)}%</span></div>`).join("")}
+ <h3 style="margin-top:16px">Money needed at each stage (typical)</h3><table>${stages.map(s=>`<tr><td>${s[0]}</td><td class="num">${s[1]}%</td><td class="num">${inr(tot*s[1]/100)}</td></tr>`).join("")}</table>
+ <p class="note">These thumb-rule totals are good for budgeting and spotting big gaps. Exact quantities come from your drawings, so use the other calculators work by work.</p>${addBtn("house")}`}
+
+/* ---------- concrete pane ---------- */
+const PRE={slab:[["Length",20,"ft"],["Width",15,"ft"],["Thickness",5,"in"],"M20",85],beam:[["Length",15,"ft"],["Width",9,"in"],["Depth",15,"in"],"M20",150],column:[["Width",9,"in"],["Depth",12,"in"],["Height",10,"ft"],"M20",180],footing:[["Length",5,"ft"],["Width",5,"ft"],["Thickness",12,"in"],"M20",80],lintel:[["Length",6,"ft"],["Width",9,"in"],["Depth",6,"in"],"M20",100],pcc:[["Length",5,"ft"],["Width",5,"ft"],["Thickness",3,"in"],"P8",0]};
+function preset(){const p=PRE[$("cE").value];["A","B","C"].forEach((k,i)=>{$("cL"+(i+1)).textContent=p[i][0];$("c"+k).value=p[i][1];$("c"+k+"u").value=p[i][2]});$("cM").value=p[3];concCalc()}
+function concCalc(){const p=PRE[$("cE").value];const wet=toM(v("cA"),$("cAu").value)*toM(v("cB"),$("cBu").value)*toM(v("cC"),$("cCu").value)*(v("cN")||0);
+ const r=conc(wet,$("cM").value,v("cW"));const steel=wet*p[4];
+ const items=[["Cement",r.bags],["Bajri (sand)",r.sT],["Gitti",r.gT]];if(steel>0)items.push(["Sariya",steel]);
+ last.conc={label:`${$("cE").selectedOptions[0].text} × ${f(v("cN"))}`,items};
+ const cost=r.bags*R("cement")+r.sT*R("sand")+r.gT*R("gitti")+steel*R("steel");
+ $("cR").innerHTML=`<small>Concrete volume</small><div class="big">${f(wet*CFT,1)} cft</div><div class="note">${f(wet,2)} m³ · material cost about ${inr(cost)}</div>
+ <table><tr><td>Cement</td><td class="num"><b>${f(r.bags,1)} bags</b></td></tr><tr><td>Bajri (sand)</td><td class="num">${f(r.sCft)} cft · ${f(r.sT,2)} ton</td></tr><tr><td>Gitti</td><td class="num">${f(r.gCft)} cft · ${f(r.gT,2)} ton</td></tr>${steel>0?`<tr><td>Sariya (rough)</td><td class="num">${f(steel)} kg</td></tr>`:""}<tr><td>Water</td><td class="num">about ${f(r.water)} litre</td></tr></table>
+ ${steel>0?`<p class="note">Steel here is a rough average (${p[4]} kg per m³ for this kind of work). The exact figure is in your structural drawing (bar bending schedule).</p>`:""}
+ <div class="mix"><b>Site mixing guide (per mixer batch)</b><br>1 bag cement + ${r.r[1]} farma bajri + ${r.r[2]} farma gitti, using a 35-litre farma (1 × 1 × 1.25 ft box). Water: about 22–25 litres per bag, never more than needed. If they measure in tasla, ask how many tasla fill one farma.</div>${addBtn("conc")}`}
+
+/* ---------- walls ---------- */
+function wallCalc(){const t=$("wT").value,j=v("wJ")/1000,ratio=+$("wM").value,w=v("wW");
+ const face=Math.max(0,v("wL")*v("wH")-v("wO"))*0.092903;let n,unitVol,th,name;
+ if(t[0]==="b"){const layers=t==="b230"?2:1;th=t==="b230"?.23:.115;n=face*layers/((0.23+j)*(0.075+j));unitVol=.23*.11*.075;name="Bricks"}
+ else{th=+t.slice(1)/1000;n=face/((0.6+j)*(0.2+j));unitVol=.6*.2*th;name="AAC blocks"}
+ const wet=Math.max(0,face*th-n*unitVol),dry=wet*1.33*(1+w/100),bags=dry/(1+ratio)/BAG,sd=dry*ratio/(1+ratio),sT=sd*SAND_T,nn=n*(1+w/100);
+ last.wall={label:`Walls ${f(v("wL"))} ft × ${f(v("wH"))} ft`,items:[[name,nn],["Cement",bags],["Bajri (sand)",sT]]};
+ $("wR").innerHTML=`<small>${name} needed (with wastage)</small><div class="big">${f(Math.ceil(nn))}</div><div class="note">Net wall face ${f(face/0.092903)} sq ft · ${f(face,1)} m² · cost about ${inr(nn*R(name==="Bricks"?"brick":"aac")+bags*R("cement")+sT*R("sand"))}</div>
+ <table><tr><td>Cement for mortar 1:${ratio}</td><td class="num"><b>${f(bags,1)} bags</b></td></tr><tr><td>Bajri (sand)</td><td class="num">${f(sd*CFT)} cft · ${f(sT,2)} ton</td></tr></table>${addBtn("wall")}`}
+
+/* ---------- plaster ---------- */
+function plasCalc(){const [t,r]=$("pT").value.split("|").map(Number);const wet=v("pA")*0.092903*t/1000,dry=wet*1.27*1.2,bags=dry/(1+r)/BAG,sd=dry*r/(1+r),sT=sd*SAND_T;
+ last.plas={label:`Plaster ${f(v("pA"))} sq ft (${t} mm)`,items:[["Cement",bags],["Bajri (sand)",sT]]};
+ $("pR").innerHTML=`<small>Cement needed</small><div class="big">${f(bags,1)} bags</div><div class="note">Bajri ${f(sd*CFT)} cft · ${f(sT,2)} ton · cost about ${inr(bags*R("cement")+sT*R("sand"))}</div><p class="note">Includes about 20% extra for uneven walls and filling joints.</p>${addBtn("plas")}`}
+
+/* ---------- steel ---------- */
+const DIA=[6,8,10,12,16,20,25];["sD","kD"].forEach(id=>$(id).innerHTML=DIA.map(d=>`<option value="${d}"${d===12?" selected":""}>${d} mm (${f(d*d/162,3)} kg/m)</option>`).join(""));
+function steelCalc(){const d=+$("sD").value,kgm=d*d/162,kg=kgm*v("sL")*v("sN");
+ last.steel={label:`${d} mm × ${f(v("sN"))} bars`,items:[["Sariya",kg]]};
+ $("sR").innerHTML=`<small>Total weight</small><div class="big">${f(kg,1)} kg</div><div class="note">${f(kgm,3)} kg per metre · one ${f(v("sL"))} m bar = ${f(kgm*v("sL"),2)} kg · cost about ${inr(kg*R("steel"))}</div><p class="note">Formula used on every site: weight per metre = d × d ÷ 162 (d in mm).</p>${addBtn("steel")}`;
+ const kd=+$("kD").value,exp=kd*kd/162*v("kL"),got=v("kW"),tol=kd<=10?8:kd<=16?6:4;
+ if(!got){$("kR").innerHTML=`<p class="note">A ${kd} mm bar of ${f(v("kL"))} m should weigh about <b>${f(exp,2)} kg</b>. Enter the weighed value to check it.</p>`;return}
+ const diff=(got-exp)/exp*100;const cls=diff<-tol?"v-bad":diff<-tol/2?"v-warn":"v-ok";
+ $("kR").innerHTML=`<div class="verdict ${cls}">Expected ${f(exp,2)} kg, weighed ${f(got,2)} kg: ${diff>=0?"+":""}${f(diff,1)}%. ${diff<-tol?`Underweight beyond the roughly ${tol}% allowed for this size. Don't accept it without asking the supplier why.`:diff<-tol/2?"On the light side. Weigh another bar from a different bundle.":"Within the normal range."}</div>`}
+
+/* ---------- tiles & paint ---------- */
+function tileCalc(){const [sz]=$("tS").value.split("|");const [a,b]=sz.split("x").map(Number);const ta=a*b/92903.04;const need=v("tA")*(1+v("tW")/100);const tiles=Math.ceil(need/ta),boxes=Math.ceil(tiles/(v("tB")||1));
+ const bed=v("tA")*0.092903*0.025*1.27,bags=bed/5/BAG,sd=bed*4/5,adh=Math.ceil(v("tA")/45);
+ last.tile={label:`Tiles ${f(v("tA"))} sq ft`,items:[["Tiles / stone",need]]};
+ $("tR").innerHTML=`<small>Boxes to order</small><div class="big">${f(boxes)} boxes</div><div class="note">${f(tiles)} tiles of ${sz} mm (${f(ta,2)} sq ft each) · ${f(need)} sq ft with wastage · tiles cost about ${inr(need*R("tile"))}</div>
+ <table><tr><td>If laid on 25 mm mortar bed (1:4)</td><td class="num">${f(bags,1)} bags cement + ${f(sd*CFT)} cft bajri</td></tr><tr><td>If laid with tile adhesive</td><td class="num">about ${f(adh)} bags of 20 kg</td></tr></table>
+ <p class="note">Adhesive coverage is taken as about 45 sq ft per 20 kg bag. Check the bag, because it changes with tile size and trowel. Buy all boxes from one batch number.</p>${addBtn("tile")}`;
+ const ar=v("nA"),put=ar/12,pri=ar/120,pai=ar*v("nC")/(v("nV")||1);
+ last.paint={label:`Painting ${f(ar)} sq ft`,items:[["Putty",put],["Primer",pri],["Paint",pai]]};
+ $("nR").innerHTML=`<small>Paint needed</small><div class="big">${f(Math.ceil(pai))} litre</div><div class="note">cost about ${inr(put*R("putty")+pri*R("primer")+pai*R("paint"))}</div>
+ <table><tr><td>Wall putty, 2 coats</td><td class="num">${f(put)} kg (${f(Math.ceil(put/40))} bags of 40 kg)</td></tr><tr><td>Primer, 1 coat</td><td class="num">${f(pri,1)} litre</td></tr><tr><td>Paint, ${f(v("nC"))} coats</td><td class="num">${f(pai,1)} litre</td></tr></table>
+ <p class="note">Coverage assumed: putty about 12 sq ft per kg (2 coats), primer about 120 sq ft per litre. Check the bucket label for your brand.</p>${addBtn("paint")}`}
+
+/* ---------- order list ---------- */
+function renderList(){const L=st.list;if(!L.length){$("lR").innerHTML=`<div class="res"><b>Your order list is empty.</b><p class="note">Use “Add to my order list” on any calculator. Entries add up here into one shopping list you can copy and send on WhatsApp.</p></div>`;return}
+ const tot={};L.forEach(e=>e.items.forEach(([k,q])=>{tot[k]=(tot[k]||0)+q}));let sum=0;
+ const BO=SL.bought||null,dp=k=>k==="Bajri (sand)"||k==="Gitti"?2:0;
+ const rows=Object.keys(tot).map(k=>{const [u,rk]=ITEM[k]||["",null];const c=rk?tot[k]*R(rk):0;sum+=c;
+  let b="";if(BO){const have=rk&&BO[rk]!=null?BO[rk]:null;if(have==null)b=`<td class="num" style="color:var(--mut)">–</td>`;else{const d=have-tot[k],far=Math.abs(d)>tot[k]*0.15;b=`<td class="num">${f(have,dp(k))} ${u}${far?`<br><small style="color:${d>0?"var(--bad)":"var(--warn)"};font-weight:700">${d>0?"+"+f(d,dp(k))+" more than needed":f(-d,dp(k))+" still to buy"}</small>`:""}</td>`}}
+  return `<tr><td>${esc(k)}</td><td class="num">${f(tot[k],dp(k))} ${u}</td>${b}<td class="num">${inr(c)}</td></tr>`}).join("");
+ $("lR").innerHTML=`<div class="res" style="margin-top:0"><small>Total material cost</small><div class="big">${inr(sum)}</div><table><tr><th>Item</th><th class="num">Needed</th>${BO?`<th class="num">Bought (SiteLedger, ${esc(SL.site||"")})</th>`:""}<th class="num">Cost</th></tr>${rows}</table>${BO?`<p class="note">Bought comes from your Kharcha entries with a quantity and unit. More than 15% over or under is shown, so you can ask why.</p>`:""}
+ <div class="row"><button id="lCopy">Copy list for WhatsApp</button><button class="ghost" id="lClear">Clear list</button></div></div>
+ <h3 style="margin-top:20px">Works in this list</h3><table class="tbl">${L.map((e,i)=>`<tr><td>${esc(e.label)}</td><td class="num"><button class="ghost" data-del="${i}" aria-label="Remove">Remove</button></td></tr>`).join("")}</table>`;
+ $("lCopy").onclick=()=>{const txt="Material list\n"+Object.keys(tot).map(k=>`${k}: ${f(tot[k],k==="Bajri (sand)"||k==="Gitti"?2:0)} ${(ITEM[k]||[""])[0]}`).join("\n");copy(txt)};
+ let armed=false;$("lClear").onclick=e=>{if(!armed){armed=true;e.target.textContent="Tap again to clear";setTimeout(()=>{armed=false;if(e.target.isConnected)e.target.textContent="Clear list"},3000);return}st.list=[];save();renderList()}}
+$("lR").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;st.list.splice(+b.dataset.del,1);save();renderList()});
+function copy(t){const ok=()=>toast("Copied");const fb=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("Select and copy manually")}a.remove()};
+ try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+
+/* ---------- rates ---------- */
+function renderRates(){const nt=document.getElementById("slNote");if(SL.rates&&Object.keys(SL.rates).length&&!nt){const p=document.createElement("p");p.id="slNote";p.className="sl-note";p.textContent="Rates you have not typed yourself come from your last purchases in SiteLedger.";$("rG").before(p)}$("rG").innerHTML=Object.keys(DR).map(k=>`<label>${RL[k][0]} (${RL[k][1]})<input data-r="${k}" type="number" step="any" inputmode="decimal" value="${R(k)}"></label>`).join("")}
+$("rG").addEventListener("input",e=>{const k=e.target.dataset.r;if(!k)return;st.r[k]=e.target.value;save();all()});
+$("rReset").onclick=()=>{st.r={};save();renderRates();all();toast("Default rates restored")};
+document.querySelectorAll("[data-a]").forEach(i=>{i.value=A(i.dataset.a);i.addEventListener("input",()=>{st.a[i.dataset.a]=i.value;save();house()})});
+
+/* ---------- payment planner ---------- */
+if(!st.pay)st.pay={A:3000,R:250,K:5,m:DM.map(x=>({n:x[0],p:x[1],done:false,paid:0}))};
+$("yA").value=st.pay.A;$("yR").value=st.pay.R;$("yK").value=st.pay.K;
+function renderPay(){const P=st.pay,T=P.A*P.R;
+ $("yT").innerHTML=`<tr><th>Stage</th><th class="num">%</th><th class="num">Amount</th><th>Done</th><th class="num">Paid (₹)</th></tr>`+P.m.map((m,i)=>`<tr><td>${esc(m.n)}</td><td class="num"><input type="number" inputmode="decimal" data-yp="${i}" value="${m.p}" style="width:64px"></td><td class="num">${inr(T*m.p/100)}</td><td><input type="checkbox" data-yd="${i}" ${m.done?"checked":""} aria-label="Done"></td><td class="num"><input type="number" inputmode="decimal" data-ypd="${i}" value="${m.paid||""}" style="width:110px"></td></tr>`).join("");
+ paySum()}
+function paySum(){const P=st.pay,T=P.A*P.R,pc=P.m.reduce((s,m)=>s+(+m.p||0),0),earned=P.m.reduce((s,m)=>s+(m.done?T*(+m.p||0)/100:0),0),paid=P.m.reduce((s,m)=>s+(+m.paid||0),0),held=earned*P.K/100,due=earned-held-paid;
+ $("yS").innerHTML=`<div><small>Contract total</small><b>${inr(T)}</b></div><div><small>Work done (checked)</small><b>${inr(earned)}</b></div><div><small>Paid so far</small><b>${inr(paid)}</b></div><div class="hl"><small>${due>=0?"Can pay now":"Paid ahead by"}</small><b>${inr(Math.abs(due))}</b></div>`+
+ `<div style="grid-column:1/-1;background:none;padding:0"><small>Kept back so far: ${inr(held)} · Stages add up to ${f(pc)}%${pc!==100?" <b style=\"color:var(--bad)\">(should be 100%)</b>":""}${due<0?' · <b style="color:var(--bad)">You have paid more than the finished work is worth. Hold further payments until more work is done.</b>':""}</small></div>`}
+["yA","yR","yK"].forEach(id=>$(id).addEventListener("input",()=>{st.pay[id[1]]=v(id);save();renderPay()}));
+$("yT").addEventListener("input",e=>{const t=e.target,P=st.pay;if(t.dataset.yp){P.m[t.dataset.yp].p=t.value;save();const T=P.A*P.R;t.closest("tr").cells[2].textContent=inr(T*(+t.value||0)/100);paySum()}else if(t.dataset.ypd){P.m[t.dataset.ypd].paid=t.value;save();paySum()}});
+$("yT").addEventListener("change",e=>{const t=e.target;if(t.dataset.yd){st.pay.m[t.dataset.yd].done=t.checked;save();paySum()}});
+let yArm=false;$("yReset").onclick=e=>{if(!yArm){yArm=true;e.target.textContent="Tap again to reset";setTimeout(()=>{yArm=false;e.target.textContent="Reset stages"},3000);return}st.pay.m=DM.map(x=>({n:x[0],p:x[1],done:false,paid:0}));save();renderPay();e.target.textContent="Reset stages";yArm=false};
+
+/* ---------- reality checks ---------- */
+function verdict(exp,got,unit,lowMsg,highMsg){if(!got)return `<p class="note">Expected about <b>${f(exp)} ${unit}</b>. Enter the figure you were given to compare.</p>`;
+ const d=(got-exp)/exp*100;const cls=Math.abs(d)<=15?"v-ok":Math.abs(d)<=30?"v-warn":"v-bad";
+ return `<div class="verdict ${cls}">Expected about ${f(exp)} ${unit}, told ${f(got)}: ${d>=0?"+":""}${f(d)}%. ${Math.abs(d)<=15?"This looks normal.":d<0?lowMsg:highMsg}</div>`}
+function checks(){const wet=v("xA")*0.092903*v("xT")*0.0254,r=conc(wet,"M20",5);
+ $("xR").innerHTML=verdict(r.bags,v("xB"),"bags","Fewer bags than expected. The mix may have had less cement (weaker concrete), or the area or thickness was smaller. Ask how many bags went into each batch.","More bags than expected. Ask where the extra went (beams cast at the same time? waste? material taken away?).")+`<p class="note">For this slab, also expect about ${f(r.sT,1)} ton of bajri and ${f(r.gT,1)} ton of gitti. Compare these with the challans.</p>`;
+ const n=v("bA")*0.092903*(+$("bT").value)/((0.24)*(0.085))*1.05;
+ $("bR").innerHTML=verdict(n,v("bN"),"bricks","Fewer bricks than expected. Check the measurements, or whether the walls are thinner than agreed.","More bricks than expected. Ask about breakage, waste, or bricks used somewhere else.");
+ const k=$("qI").value,m=R(k),c=v("qC");
+ $("qR").innerHTML=!c?`<p class="note">Your saved market rate: <b>₹ ${f(m,2)}</b> ${RL[k][1].replace("₹ ","")}. Change it under Calculate → Rates.</p>`:(()=>{const d=(c-m)/m*100;const cls=d<=5?"v-ok":d<=12?"v-warn":"v-bad";return `<div class="verdict ${cls}">Charged ₹ ${f(c,2)} against your market rate ₹ ${f(m,2)}: ${d>=0?"+":""}${f(d,1)}%. ${d<=5?"Fair.":d<=12?"A bit high. Ask whether transport or GST is included.":"Clearly high. Get a second quote before the next order."}</div>`})()}
+$("qI").innerHTML=["cement","steel","sand","gitti","brick","aac","tile","paint"].map(k=>`<option value="${k}">${RL[k][0]} (${RL[k][1]})</option>`).join("");
+
+/* ---------- week ---------- */
+$("wkS").innerHTML=S.map((s,i)=>`<option value="${i}">${i+1}. ${s.t}</option>`).join("");$("wkS").value=st.stage||0;
+function wkQ(){const s=S[+$("wkS").value];$("wkQ").innerHTML=`<h4 style="margin:14px 0 6px;color:var(--or)">Ask</h4><ul>${li(s.ask)}</ul><h4 style="margin:14px 0 6px;color:var(--or)">Check with your own eyes</h4><ul>${li(s.check)}</ul>`}
+$("wkS").addEventListener("change",()=>{st.stage=+$("wkS").value;save();wkQ()});
+function renderWeek(){$("wk").innerHTML=WK.map((w,i)=>`<label><input type="checkbox" data-w="${i}" ${st.wk[i]?"checked":""}> ${w}</label>`).join("")}
+$("wk").addEventListener("change",e=>{st.wk[e.target.dataset.w]=e.target.checked;save()});
+$("wkReset").onclick=()=>{st.wk={};save();renderWeek();toast("New week started")};
+
+/* ---------- wire up ---------- */
+function all(){house();concCalc();wallCalc();plasCalc();steelCalc();tileCalc();checks();if($("p-list").classList.contains("on"))renderList()}
+["hA","hF","hQ"].forEach(id=>$(id).addEventListener("input",house));
+$("cE").addEventListener("change",preset);
+["cM","cN","cA","cB","cC","cAu","cBu","cCu","cW"].forEach(id=>$(id).addEventListener("input",concCalc));
+["wT","wL","wH","wO","wM","wJ","wW"].forEach(id=>$(id).addEventListener("input",wallCalc));
+["pA","pT"].forEach(id=>$(id).addEventListener("input",plasCalc));
+["sD","sL","sN","kD","kL","kW"].forEach(id=>$(id).addEventListener("input",steelCalc));
+["tA","tB","tW","nA","nC","nV"].forEach(id=>$(id).addEventListener("input",tileCalc));
+$("tS").addEventListener("change",()=>{$("tB").value=$("tS").value.split("|")[1];tileCalc()});
+["xA","xT","xB","bA","bT","bN","qI","qC"].forEach(id=>$(id).addEventListener("input",checks));
+renderStages();renderRates();renderPay();renderWeek();wkQ();preset();all();route();
+}
+</script>
+</body>
+</html>

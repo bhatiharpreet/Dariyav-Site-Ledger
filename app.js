@@ -155,48 +155,134 @@ function today() {
   return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
+// ---------- the three kinds of entry ----------
+const KINDS = {
+  maal: { title: "Maal aaya", item: "What came (name)", photos: ["Challan / bill", "Maal photo", "Kacchi parchi"],
+          hint: "No price needed. The owner adds it from the supplier's monthly bill.", money: false, buy: true },
+  expense: { title: "Kharcha", item: "What did you buy", photos: ["Bill", "Maal photo", "Kacchi parchi"],
+             hint: "", money: true, buy: true },
+  personal: { title: "Personal kharcha", item: "What was it for", photos: ["Bill", "Photo", "Extra"],
+              hint: "", money: true, buy: false },
+};
+const MATERIALS = [["Sariya", "Kg"], ["Cement", "Bags"], ["Bajri", "Ton"], ["Reti", "Ton"], ["Gitti", "Ton"],
+                   ["Eent", "Number"], ["Other", ""]];
+const COMMON_UNITS = ["Bags", "Kg", "Ton", "Quintal", "Number", "Trip", "CFT", "Brass", "Litre", "Sq.ft", "RFT", "Feet"];
+
+// What this phone sent: a short list for the person (item and date only), never the money.
+const history = {
+  get() { try { return JSON.parse(localStorage.getItem("sentLog")) || []; } catch { return []; } },
+  add(item) { localStorage.setItem("sentLog", JSON.stringify([item, ...this.get()].slice(0, 15))); },
+};
+
+function fillChips() {
+  const box = $("chips");
+  box.replaceChildren();
+  for (const [name, unit] of MATERIALS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = name;
+    b.onclick = () => {
+      for (const other of box.children) other.classList.toggle("on", other === b);
+      if (name !== "Other") $("item").value = name;
+      else { $("item").value = ""; $("item").focus(); }
+      if (unit) $("unit").value = unit;
+    };
+    box.append(b);
+  }
+}
+
 function clearForm() {
-  const site = $("site").value;
+  const site = $("site").value || $("homeSite").value;
   $("form").reset();
   $("site").value = site;
   $("date").value = today();
   photos = {};
   for (const input of document.querySelectorAll(".photo input")) {
-    input.parentElement.querySelector("img")?.remove();
-    input.parentElement.querySelector("span").hidden = false;
+    const label = input.parentElement;
+    label.querySelector("img")?.remove();
+    label.classList.remove("has");
   }
+  for (const b of $("chips").children) b.classList.remove("on");
+}
+
+function openForm(next) {
+  kind = next;
+  const k = KINDS[kind];
+  $("title").textContent = k.title;
+  $("itemLabel").textContent = k.item;
+  $("hint").textContent = k.hint;
+  $("hint").hidden = !k.hint;
+  ["ph1", "ph2", "ph3"].forEach((id, i) => {
+    $(id).querySelector("span").textContent = k.photos[i];
+    $(id).dataset.name = k.photos[i];
+  });
+  for (const part of document.querySelectorAll(".buy")) part.hidden = !k.buy;
+  for (const part of document.querySelectorAll(".money")) part.hidden = !k.money;
+  $("chips").parentElement.hidden = kind !== "maal";
+  clearForm();
+  $("home").hidden = true;
+  $("entry").hidden = false;
+  say("");
+  window.scrollTo(0, 0);
+}
+
+function home() {
+  $("entry").hidden = true;
+  $("home").hidden = false;
+  drawSent();
+}
+
+function drawSent() {
+  const list = history.get();
+  const waitingIds = new Set(waiting.map(w => w.id));
+  $("sentCard").hidden = !list.length;
+  $("sentList").replaceChildren(...list.map(e => {
+    const row = document.createElement("div");
+    row.className = "sent";
+    const text = document.createElement("span");
+    const b = document.createElement("b");
+    b.textContent = e.what;
+    const s = document.createElement("small");
+    s.textContent = `${e.day} · ${KINDS[e.kind]?.title || ""}`;
+    text.append(b, s);
+    const chip = document.createElement("span");
+    const queued = waitingIds.has(e.id);
+    chip.className = "chip " + (queued ? "c-wait" : "c-ok");
+    chip.textContent = queued ? "Not sent yet" : "Sent";
+    row.append(text, chip);
+    return row;
+  }));
 }
 
 async function refresh() {
   waiting = await out("readonly", s => s.getAll()) || [];
   $("send").hidden = !waiting.length;
-  $("send").textContent = `⬆ Send ${waiting.length} waiting entr${waiting.length === 1 ? "y" : "ies"}`;
+  $("send").textContent = `Send ${waiting.length} waiting entr${waiting.length === 1 ? "y" : "ies"}`;
   $("asFile").hidden = !(waiting.length && online());
   if (!waiting.length) $("sent").hidden = true;
+  drawSent();
 }
 
 function show() {
   const info = store.get();
   $("setup").hidden = !!info;
-  $("app").hidden = !info;
+  $("home").hidden = !info;
+  $("entry").hidden = true;
   if (!info) return;
-  $("me").textContent = info.who ? `You are: ${info.who}` : "";
+  $("me").textContent = info.who || "Dariyav";
   options($("site"), info.s, "— No site —");
-  options($("unit"), UNITS, "—");
+  options($("homeSite"), info.s, "— Site —");
+  const lastSite = localStorage.getItem("site") || "";
+  $("homeSite").value = lastSite;
+  options($("unit"), [...COMMON_UNITS, ...UNITS.filter(u => !COMMON_UNITS.includes(u))], "—");
   options($("paid_by"), PAID);
-  clearForm();
+  fillChips();
   refresh().then(() => { if (waiting.length) uploadAndTell(); });
 }
 
-function tab(next) {
-  kind = next;
-  $("tabBuy").classList.toggle("on", kind === "expense");
-  $("tabOwn").classList.toggle("on", kind === "personal");
-  for (const part of document.querySelectorAll(".buy")) part.hidden = kind === "personal";
-}
-
-$("tabBuy").onclick = () => tab("expense");
-$("tabOwn").onclick = () => tab("personal");
+$("homeSite").onchange = () => localStorage.setItem("site", $("homeSite").value);
+for (const b of document.querySelectorAll("[data-kind]")) b.onclick = () => openForm(b.dataset.kind);
+$("back").onclick = home;
 
 $("saveSetup").onclick = async () => {
   let info;
@@ -208,8 +294,8 @@ $("saveSetup").onclick = async () => {
   try { answer = await ask(info, { op: "join" }); } catch { /* no internet: joins with the first entry */ }
   if (answer && !answer.ok && REFUSED[answer.error]) return say(REFUSED[answer.error].replace("Not sent: ", ""));
   store.set({ ...info, by: info.who });
-  say(answer?.ok ? `✅ Joined as ${info.who}.` : "");
   show();
+  say(answer?.ok ? `✅ Joined as ${info.who}.` : "");
 };
 
 $("reset").onclick = () => {
@@ -227,10 +313,11 @@ for (const input of document.querySelectorAll(".photo input")) {
       photos[input.dataset.slot] = data;
       const label = input.parentElement;
       label.querySelector("img")?.remove();
-      label.querySelector("span").hidden = true;
       const image = document.createElement("img");
       image.src = "data:image/jpeg;base64," + data;
+      image.alt = "";
       label.append(image);
+      label.classList.add("has");
     } catch { say("That photo could not be read. Take it again."); }
   };
 }
@@ -238,26 +325,33 @@ for (const input of document.querySelectorAll(".photo input")) {
 $("form").onsubmit = async event => {
   event.preventDefault();
   const info = store.get();
+  const k = KINDS[kind];
   const value = id => $(id).value.trim();
   const amount = value("amount").replace(/[,₹\s]/g, "");
-  if (!value("item")) return say("Write what you bought.");
-  if (!/^\d+(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0) return say("Write the amount in numbers.");
+  if (!value("item")) return say(kind === "maal" ? "Choose or write what came." : "Write what it was.");
+  if (k.money && (!/^\d+(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0)) return say("Write the amount in numbers.");
+  if (kind === "maal" && !/^\d+(\.\d+)?$/.test(value("quantity").replace(/,/g, ""))) return say("Write how much came, in numbers.");
   // the computer refuses a purchase without one of these, so ask here
-  if (kind === "expense" && !value("vendor") && !value("gadi_no")) return say("Write the supplier's name or the gadi number.");
-  const entry = { type: kind, by: info.by, date: value("date") || today(), item: value("item"), amount,
-    paid_by: value("paid_by"), notes: value("notes"), photos };
-  if (kind === "expense") for (const id of ["site", "size", "quantity", "unit", "vendor", "gadi_no"]) entry[id] = value(id);
-  const button = event.submitter;
-  if (button) button.disabled = true;
+  if (k.buy && !value("vendor") && !value("gadi_no")) return say("Write the supplier's name or the gadi number.");
+  if (!Object.keys(photos).length && !confirm("No photo added. Send without a photo?")) return;
+  const entry = { type: kind, by: info.by, date: value("date") || today(), item: value("item"),
+    notes: value("notes"), photos };
+  if (k.money) { entry.amount = amount; entry.paid_by = value("paid_by"); }
+  if (k.buy) for (const id of ["site", "size", "quantity", "unit", "vendor", "gadi_no"]) entry[id] = value(id);
+  if (kind === "maal") entry.quantity = entry.quantity.replace(/,/g, "");
+  const button = $("save");
+  button.disabled = true;
   try {
     const locked = await lock(entry, info);
     await out("readwrite", s => s.put({ ...locked, day: today() }));
-    clearForm();
+    const qty = kind === "maal" ? ` · ${entry.quantity} ${entry.unit}`.trimEnd() : "";
+    history.add({ id: locked.id, kind, what: entry.item + qty, day: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" }) });
+    home();
     await refresh();
     if (online()) uploadAndTell();  // not awaited: the next entry can be typed meanwhile
     else say("✅ Saved. Press Send when you have internet.");
   } catch { say("Could not save. Check the phone has free space."); }
-  finally { if (button) button.disabled = false; }
+  finally { button.disabled = false; }
 };
 
 // .txt so that both iPhone and Android allow it in the share menu
