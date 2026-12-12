@@ -13,8 +13,11 @@ const store = {
 
 function database() {
   return new Promise((ok, no) => {
-    const open = indexedDB.open("dariyav", 1);
-    open.onupgradeneeded = () => open.result.createObjectStore("out", { keyPath: "id" });
+    const open = indexedDB.open("dariyav", 2);
+    open.onupgradeneeded = () => {
+      if (!open.result.objectStoreNames.contains("out")) open.result.createObjectStore("out", { keyPath: "id" });
+      if (!open.result.objectStoreNames.contains("keep")) open.result.createObjectStore("keep");  // main phone: locked summary
+    };
     open.onsuccess = () => ok(open.result);
     open.onerror = () => no(open.error);
   });
@@ -295,6 +298,18 @@ function show() {
   fillChips();
   refresh().then(() => { if (waiting.length) uploadAndTell(); });
   if (info.main) mainStart();
+  else checkMain(info);
+}
+
+// The office may make this phone the main phone after it was set up.
+let checkedMain = false;
+async function checkMain(info) {
+  if (checkedMain || !info.m) return;
+  checkedMain = true;
+  try {
+    const answer = await ask(info, { op: "join" });
+    if (answer.ok && answer.main === true) { store.set({ ...info, main: 1 }); show(); }
+  } catch { /* offline: try next time */ }
 }
 
 $("homeSite").onchange = () => localStorage.setItem("site", $("homeSite").value);
@@ -310,7 +325,7 @@ $("saveSetup").onclick = async () => {
   let answer = null;
   try { answer = await ask(info, { op: "join" }); } catch { /* no internet: joins with the first entry */ }
   if (answer && !answer.ok && REFUSED[answer.error]) return say(REFUSED[answer.error].replace("Not sent: ", ""));
-  store.set({ ...info, by: info.who });
+  store.set({ ...info, by: info.who, ...(answer?.main ? { main: 1 } : {}) });
   show();
   say(answer?.ok ? `✅ Joined as ${info.who}.` : "");
 };

@@ -73,6 +73,20 @@ async function unlockBox(text, label) {
 }
 
 // ---------- start, setup and PIN ----------
+// If the office turns this back into a site phone, forget the keys.
+let checkedStill = false;
+async function stillMain() {
+  if (checkedStill) return;
+  checkedStill = true;
+  const info = store.get();
+  try {
+    const answer = await ask(info, { op: "join" });
+    if (answer.ok && answer.main === false) {
+      localStorage.removeItem("mainKeys"); await keep("snap", ""); keys = null;
+      const { main, ...rest } = info; store.set(rest); show();
+    }
+  } catch { /* offline */ }
+}
 function only(id) {
   for (const s of ["setup", "home", "entry", "mainSetup", "lockView", "mainView"]) $(s).hidden = s !== id;
   $("mNav").hidden = id !== "mainView";
@@ -80,6 +94,7 @@ function only(id) {
 }
 
 function mainStart() {
+  stillMain();
   if (keys) return go(mainView);
   only(localStorage.getItem("mainKeys") ? "lockView" : "mainSetup");
   pin = ""; drawPin();
@@ -140,7 +155,7 @@ async function tryPin() {
     localStorage.setItem("pinMiss", miss);
     if (miss >= 10) {  // ten wrong PINs: the keys are wiped and the Mac must give a new code
       localStorage.removeItem("mainKeys");
-      localStorage.removeItem("snapBox");
+      keep("snap", "");
       say("Too many wrong PINs. The keys were removed from this phone. Show a new main-phone code on the Mac.");
       return mainStart();
     }
@@ -158,6 +173,17 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // ---------- data ----------
+// The locked summary can be a few MB, so it goes in the phone's database, not localStorage.
+async function keep(name, value) {
+  const db = await database();
+  return new Promise(ok => {
+    const tx = db.transaction("keep", value === undefined ? "readonly" : "readwrite");
+    const s = tx.objectStore("keep");
+    const req = value === undefined ? s.get(name) : value ? s.put(value, name) : s.delete(name);
+    tx.oncomplete = () => { db.close(); ok(value === undefined ? req.result : undefined); };
+    tx.onerror = tx.onabort = () => { db.close(); ok(undefined); };
+  });
+}
 async function loadAll() {
   await Promise.all([loadSnap(), loadEntries()]);
   go(mainView, true);
@@ -166,11 +192,11 @@ async function loadSnap() {
   const info = store.get();
   try {
     const answer = await ask(info, { op: "snap" });
-    if (answer.ok && answer.text) localStorage.setItem("snapBox", answer.text);
+    if (answer.ok && answer.text) await keep("snap", answer.text);
     else if (!answer.ok && answer.error) $("mNote").textContent = answer.error === "op"
       ? "Update the Google script to version 3 (see the Mac)." : "";
   } catch { /* offline: the last summary is used */ }
-  const text = localStorage.getItem("snapBox");
+  const text = await keep("snap");
   if (text) { try { snap = await unlockBox(text, "snapshot"); } catch { snap = null; } }
 }
 const decided = {
